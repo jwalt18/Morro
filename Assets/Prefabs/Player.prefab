@@ -404,8 +404,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   damage: 4
-  range: 5
-  radius: 1.2
+  range: 1
+  radius: 3
   windup: 0.5
   cooldown: 1.83
   facing: {fileID: 8849754556315602651}
