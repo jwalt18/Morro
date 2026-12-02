@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Snake
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   maxHealth: 15
-  damage: 5
+  damage: 3
   moveSpeed: 7
-  detectRange: 40
-  attackRange: 1
+  detectRange: 20
+  attackRange: 5
   attackCooldown: 1
   attackWindup: 0.3
   attackDuration: 0.5

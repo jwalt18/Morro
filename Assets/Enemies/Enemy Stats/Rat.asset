@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Rat
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   maxHealth: 12
-  damage: 4
+  damage: 2
   moveSpeed: 12
-  detectRange: 50
-  attackRange: 2
+  detectRange: 25
+  attackRange: 5
   attackCooldown: 0.75
   attackWindup: 0.3
   attackDuration: 0.5

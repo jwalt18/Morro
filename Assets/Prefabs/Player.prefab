@@ -253,6 +253,7 @@ GameObject:
   - component: {fileID: 9088602057070774499}
   - component: {fileID: -7664858698933345511}
   - component: {fileID: -6013408202112118046}
+  - component: {fileID: 3284930074278726354}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -385,7 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05ab248f33e3f9d4ca5ce614efb69f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 15
+  maxHealth: 12
   invulnerableTime: 0.5
   onDeath:
     m_PersistentCalls:
@@ -403,12 +404,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   damage: 4
-  range: 1.5
+  range: 5
   radius: 1.2
   windup: 0.5
   cooldown: 1.83
   facing: {fileID: 8849754556315602651}
   animator: {fileID: 3184194697831371937}
+--- !u!114 &3284930074278726354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5607144163623218445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b74295f68b0824cba89ef39b52e6f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
 --- !u!1 &5676890313501019879
 GameObject:
   m_ObjectHideFlags: 0
