@@ -37,7 +37,6 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (Collider col in Physics.OverlapSphere(center, radius))
         {
-            Debug.Log($"Attack sphere touched: {col.name}");
             if (col.CompareTag("Player")) continue;                 // no friendly fire
             Health target = col.GetComponentInParent<Health>();
             if (target == null || !alreadyHit.Add(target)) continue;

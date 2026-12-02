@@ -31,7 +31,6 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        Debug.Log($"{name} hit for {amount}. Health before: {Current}/{maxHealth}");
         if (IsDead || amount <= 0 || Time.time < invulnerableUntil) return;
 
         Current = Mathf.Max(0, Current - amount);
