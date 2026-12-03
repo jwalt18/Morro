@@ -13,6 +13,10 @@ public class PlayerAttack : MonoBehaviour
     public float radius = 1.2f;         // size of the hit sphere
     public float windup = 0.1f;         // delay before the hit lands (lets the swing animation play)
     public float cooldown = 0.5f;
+    public float moveLockTime = 0.5f;   // seconds the frog can't walk after swinging (about the attack animation length)
+
+    float attackEndTime;
+    public bool IsAttacking => Time.time < attackEndTime;
 
     [Header("References")]
     public Transform facing;            // the frog MODEL (it rotates; the Player root doesn't)
@@ -25,6 +29,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (!value.isPressed || Time.time < nextAttackTime) return;
         nextAttackTime = Time.time + cooldown;
+        attackEndTime = Time.time + moveLockTime;
 
         if (animator) animator.SetTrigger("Attack");
         Invoke(nameof(DealDamage), windup);

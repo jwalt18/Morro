@@ -14,12 +14,19 @@ public class PlayerMovement : MonoBehaviour
     public float gravity = -20f;
     public float jumpHeight = 3f;
 
+    public Transform cameraPivot;   // drag the CameraPivot child here
+
     CharacterController cc;
+    PlayerAttack attack;
     float verticalVelocity;
     Vector2 moveInput;
     bool jumpQueued;
 
-    void Awake() => cc = GetComponent<CharacterController>();
+    void Awake()
+    {
+        cc = GetComponent<CharacterController>();
+        attack = GetComponent<PlayerAttack>();   // null on a player without PlayerAttack, which is fine
+    }
 
     // Called by PlayerInput when the Move action changes (and with zero when released).
     void OnMove(InputValue value) => moveInput = value.Get<Vector2>();
@@ -32,7 +39,16 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        Vector3 move = Vector3.ClampMagnitude(new Vector3(moveInput.x, 0f, moveInput.y), 1f);
+        Vector3 move = new Vector3(moveInput.x, 0f, moveInput.y);
+        if (cameraPivot)
+        {
+            // Flatten the camera's directions so looking down doesn't slow you down
+            Vector3 fwd = cameraPivot.forward;  fwd.y = 0f;  fwd.Normalize();
+            Vector3 right = cameraPivot.right;  right.y = 0f;  right.Normalize();
+            move = fwd * moveInput.y + right * moveInput.x;
+        }
+        move = Vector3.ClampMagnitude(move, 1f);   // diagonals no faster than straight
+        if (attack && attack.IsAttacking) move = Vector3.zero;   // plant feet during the swing
 
         if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;   // stick to ground
         if (jumpQueued && cc.isGrounded)

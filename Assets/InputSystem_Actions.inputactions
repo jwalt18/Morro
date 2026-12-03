@@ -95,6 +95,26 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "LookX",
+                    "type": "Button",
+                    "id": "3199fe87-3606-4047-a3d0-7432ed33fbbe",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "LookY",
+                    "type": "Value",
+                    "id": "d76cec34-400c-400d-a750-23762242f8af",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -244,7 +264,7 @@
                 {
                     "name": "",
                     "id": "8c8e490b-c610-4785-884f-f04217b23ca4",
-                    "path": "<Pointer>/delta",
+                    "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Touch",
@@ -469,6 +489,28 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5cf128b7-b28a-4aa1-9667-9b2a1ac4d8a0",
+                    "path": "<HID::Nintendo Wireless Gamepad>/rx",
+                    "interactions": "",
+                    "processors": "AxisDeadzone",
+                    "groups": ";Joystick",
+                    "action": "LookX",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c6e79368-fc62-4070-a6cb-9527b9dbbdea",
+                    "path": "<HID::Nintendo Wireless Gamepad>/ry",
+                    "interactions": "",
+                    "processors": "AxisDeadzone",
+                    "groups": ";Joystick",
+                    "action": "LookY",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
