@@ -62,8 +62,9 @@ public class PlayerLook : MonoBehaviour
     // LateUpdate runs after movement, so the camera never lags a frame behind the frog.
     void LateUpdate()
     {
-        if (UsingMouse() && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-            SetCursorLocked(Cursor.lockState != CursorLockMode.Locked);   // Esc toggles the mouse free
+        // Paused: no turning. Mouse look isn't scaled by deltaTime, so timeScale = 0 alone wouldn't stop it.
+        // (Esc now opens the pause menu, which frees and re-locks the cursor.)
+        if (PauseMenu.IsPaused) return;
 
         // 1. Read input
         Vector2 input = look != null ? look.ReadValue<Vector2>() : Vector2.zero;

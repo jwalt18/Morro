@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
     // Called by PlayerInput when Jump is pressed.
     void OnJump(InputValue value)
     {
-        if (value.isPressed) jumpQueued = true;
+        if (value.isPressed && !PauseMenu.IsPaused) jumpQueued = true;   // no jump queued from menu presses
     }
 
     void Update()

@@ -27,7 +27,7 @@ public class PlayerAttack : MonoBehaviour
     // Called by PlayerInput (Send Messages) for the "Attack" action.
     void OnAttack(InputValue value)
     {
-        if (!value.isPressed || Time.time < nextAttackTime) return;
+        if (PauseMenu.IsPaused || !value.isPressed || Time.time < nextAttackTime) return;
         nextAttackTime = Time.time + cooldown;
         attackEndTime = Time.time + moveLockTime;
 
