@@ -16,7 +16,7 @@ public class PlayerInteractor : MonoBehaviour
     // Called by PlayerInput (Send Messages) for the Interact action.
     void OnInteract(InputValue value)
     {
-        if (!value.isPressed) return;
+        if (PauseMenu.IsPaused || !value.isPressed) return;
 
         IInteractable best = null;
         float bestDist = float.MaxValue;

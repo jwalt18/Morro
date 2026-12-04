@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -45,6 +46,12 @@ public class MainMenu : MonoBehaviour
             levelButtons[i].interactable = level <= d.progress.highestLevelUnlocked;
             levelButtons[i].onClick.AddListener(() => LoadLevel(level));
         }
+
+        // Controllers navigate from whatever is selected; with nothing selected the stick and A do nothing.
+        // Start on Continue if it's usable, otherwise New Game. The mouse ignores this.
+        GameObject first = continueButton && continueButton.interactable ? continueButton.gameObject
+                         : newGameButton ? newGameButton.gameObject : null;
+        if (first && EventSystem.current) EventSystem.current.SetSelectedGameObject(first);
     }
 
     int ContinueLevel()
