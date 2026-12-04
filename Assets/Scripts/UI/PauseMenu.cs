@@ -84,31 +84,6 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    // ---------- TEMPORARY DEBUG: remove once controller navigation works ----------
-    [Header("Debug")]
-    public bool logNavigation = true;
-    InputSystemUIInputModule dbgModule;
-    float dbgNext;
-
-    void Update()
-    {
-        if (!logNavigation || !IsPaused) return;
-        if (Time.unscaledTime < dbgNext) return;            // unscaled: Time.time is frozen while paused
-        dbgNext = Time.unscaledTime + 0.5f;
-
-        if (!dbgModule) dbgModule = FindAnyObjectByType<InputSystemUIInputModule>();
-        var move = dbgModule && dbgModule.move != null ? dbgModule.move.action : null;
-        string sel = EventSystem.current && EventSystem.current.currentSelectedGameObject
-                     ? EventSystem.current.currentSelectedGameObject.name : "NOTHING";
-        if (move == null) { Debug.Log($"[PauseNav] module move action is NULL. selected={sel}"); return; }
-
-        string controls = string.Join(", ", System.Linq.Enumerable.Select(move.controls, c => c.path));
-        Debug.Log($"[PauseNav] move={move.ReadValue<Vector2>()} enabled={move.enabled} " +
-                  $"active={(move.activeControl != null ? move.activeControl.path : "none")} " +
-                  $"selected={sel}\n  bound controls: {controls}");
-    }
-    // ---------- END TEMPORARY DEBUG ----------
-
     public void Toggle()
     {
         if (IsPaused) Resume();
