@@ -18,9 +18,12 @@ MonoBehaviour:
   detectRange: 20
   attackRange: 5
   attackCooldown: 1
+  knockback: 3
   attackWindup: 0.3
   attackDuration: 0.5
   idleToPatrolDelay: 0
   hissDuration: 0.5
+  hissSound: {fileID: 8300000, guid: fa69bf3b816944ed8f250e87734891fa, type: 3}
+  hissVolume: 1
   returnToSpawn: 0
   wanderRadius: 0

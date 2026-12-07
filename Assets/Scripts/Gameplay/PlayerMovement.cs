@@ -13,10 +13,19 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float gravity = -20f;
     public float jumpHeight = 3f;
+    public float maxFallSpeed = 30f;   // terminal velocity, so long falls don't get absurdly fast
+
+    [Header("Sound")]
+    public AudioClip jumpSound;        // empty = Resources/SFX/frog-croak
+    [Range(0f, 1f)] public float jumpVolume = 0.5f;
 
     public Transform cameraPivot;   // drag the CameraPivot child here
 
+    // Direction the player is pushing the stick/keys this frame (world space, flat). Read by PlayerAttack.
+    public Vector3 MoveDirection { get; private set; }
+
     CharacterController cc;
+    AudioSource voice;
     PlayerAttack attack;
     float verticalVelocity;
     Vector2 moveInput;
@@ -26,6 +35,11 @@ public class PlayerMovement : MonoBehaviour
     {
         cc = GetComponent<CharacterController>();
         attack = GetComponent<PlayerAttack>();   // null on a player without PlayerAttack, which is fine
+
+        if (!jumpSound) jumpSound = Resources.Load<AudioClip>("SFX/frog-croak");
+        voice = gameObject.AddComponent<AudioSource>();
+        voice.playOnAwake = false;
+        voice.spatialBlend = 0.5f;   // half 3D: your own croak stays clear, the other frog's sounds a bit off to the side
     }
 
     // Called by PlayerInput when the Move action changes (and with zero when released).
@@ -48,14 +62,22 @@ public class PlayerMovement : MonoBehaviour
             move = fwd * moveInput.y + right * moveInput.x;
         }
         move = Vector3.ClampMagnitude(move, 1f);   // diagonals no faster than straight
+        MoveDirection = move;
         if (attack && attack.IsAttacking) move = Vector3.zero;   // plant feet during the swing
 
         if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;   // stick to ground
         if (jumpQueued && cc.isGrounded)
+        {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            if (jumpSound)
+            {
+                voice.pitch = Random.Range(0.9f, 1.15f);   // small variation so repeated croaks don't sound robotic
+                voice.PlayOneShot(jumpSound, jumpVolume);
+            }
+        }
         jumpQueued = false;
 
-        verticalVelocity += gravity * Time.deltaTime;
+        verticalVelocity = Mathf.Max(verticalVelocity + gravity * Time.deltaTime, -maxFallSpeed);
 
         Vector3 velocity = move * speed;
         velocity.y = verticalVelocity;

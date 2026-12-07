@@ -9,6 +9,9 @@ using UnityEngine.SceneManagement;
 // Replaces LevelGoal for co-op levels; same save + load-next-level behavior.
 public class FinishZone : MonoBehaviour
 {
+    [Tooltip("How many players must stand in the zone. 0 = every joined player (default co-op rule).")]
+    public int playersRequired = 0;
+
     readonly HashSet<PlayerInput> inside = new HashSet<PlayerInput>();
     bool done;
 
@@ -29,7 +32,8 @@ public class FinishZone : MonoBehaviour
     void CheckFinished()
     {
         if (done) return;
-        int needed = Mathf.Max(1, PlayerInput.all.Count);   // all players currently joined
+        int joined = Mathf.Max(1, PlayerInput.all.Count);   // all players currently joined
+        int needed = playersRequired > 0 ? Mathf.Min(playersRequired, joined) : joined;
         if (inside.Count < needed) return;
 
         done = true;

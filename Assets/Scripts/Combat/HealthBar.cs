@@ -17,6 +17,7 @@ public class HealthBar : MonoBehaviour
     public Color lowColor  = new Color(0.78f, 0.42f, 0.40f);   // red, near zero
     public Color flashColor = Color.white;
     public float flashTime = 0.15f;
+    public bool fillToEdges = true;   // remove Unity's default gaps so a full bar is completely filled
 
     Image fill;              // the slider's Fill image, found automatically
     int lastValue = -1;      // to tell damage (flash) from healing (no flash)
@@ -26,6 +27,7 @@ public class HealthBar : MonoBehaviour
     {
         if (!slider) slider = GetComponent<Slider>();
         if (slider && slider.fillRect) fill = slider.fillRect.GetComponent<Image>();
+        if (fillToEdges && slider && slider.fillRect) RemoveFillGaps(slider.fillRect);
         if (target) target.HealthChanged += UpdateBar;
     }
 
@@ -54,6 +56,18 @@ public class HealthBar : MonoBehaviour
             else fill.color = c;
         }
         lastValue = current;
+    }
+
+    // Unity's default Slider insets the Fill Area (5 px left, 15 px right) and pads the Fill by 10 px,
+    // so at full health a strip of the Background shows at the right end. Zero those out.
+    static void RemoveFillGaps(RectTransform fillRect)
+    {
+        if (fillRect.parent is RectTransform area)
+        {
+            area.offsetMin = new Vector2(0f, area.offsetMin.y);
+            area.offsetMax = new Vector2(0f, area.offsetMax.y);
+        }
+        fillRect.sizeDelta = new Vector2(0f, fillRect.sizeDelta.y);
     }
 
     // 1 = full, 0 = empty. Top half blends yellow->green, bottom half red->yellow.

@@ -288,6 +288,8 @@ GameObject:
   - component: {fileID: 3284930074278726354}
   - component: {fileID: 6278287065512348574}
   - component: {fileID: 8323403704616675216}
+  - component: {fileID: 1805911084768040669}
+  - component: {fileID: 5533957437349734181}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -421,7 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05ab248f33e3f9d4ca5ce614efb69f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 12
+  maxHealth: 24
   invulnerableTime: 0.5
   onDeath:
     m_PersistentCalls:
@@ -443,6 +445,7 @@ MonoBehaviour:
   radius: 3
   windup: 0.5
   cooldown: 1.83
+  knockbackDistance: 1.5
   moveLockTime: 1.14
   facing: {fileID: 8849754556315602651}
   animator: {fileID: 3184194697831371937}
@@ -495,6 +498,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63d6bbaf46a7cd142be4ec8747dfcfba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPause
+--- !u!114 &1805911084768040669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5607144163623218445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e60db5130589424383ce52d8f140a18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knockback
+  resistance: 1
+  duration: 0.15
+--- !u!114 &5533957437349734181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5607144163623218445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02ee821df9f2ab548981a823ea6573a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ContactPushback
+  distance: 0.8
+  cooldown: 0.3
+  extraReach: 0.15
 --- !u!1 &5676890313501019879
 GameObject:
   m_ObjectHideFlags: 0

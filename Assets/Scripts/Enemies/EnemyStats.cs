@@ -13,6 +13,11 @@ public class EnemyStats : ScriptableObject
     public float detectRange = 50f;
     public float attackRange = 2f;
     public float attackCooldown = 0.75f;      // seconds between the START of two attacks
+    public float knockback = 2f;              // how far this enemy's hit pushes a player (metres)
+
+    [Header("Sounds (optional)")]
+    public AudioClip hissSound;               // Snake: plays when the Hiss warning starts
+    [Range(0f, 1f)] public float hissVolume = 1f;
 
     [Header("Attack timing")]
     public float attackWindup = 0.3f;         // seconds into the attack before damage lands (match the animation)

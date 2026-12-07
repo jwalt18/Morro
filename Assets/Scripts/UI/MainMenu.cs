@@ -57,7 +57,7 @@ public class MainMenu : MonoBehaviour
     int ContinueLevel()
     {
         var p = SaveManager.Instance.Data.progress;
-        int lastScene = SceneManager.sceneCountInBuildSettings - 1;
+        int lastScene = SceneManager.sceneCountInBuildSettings - 2;   // the last scene is Ending, not a level
         // Never try to load a level that doesn't exist or isn't unlocked.
         return Mathf.Clamp(Mathf.Min(p.lastLevelPlayed, p.highestLevelUnlocked), 1, lastScene);
     }
