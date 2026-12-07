@@ -23,8 +23,7 @@ public class SplitScreenJoin : MonoBehaviour
             var respawn = player.GetComponent<PlayerRespawn>();
             if (respawn) respawn.SetRespawn(spawn);
             
-            var camRig = player.GetComponentInChildren<PlayerCameraRig>();
-            if (camRig) camRig.AlignToTarget();
+            
         }
 
         // Unity allows only one AudioListener; every Player prefab has one on its camera.
