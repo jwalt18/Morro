@@ -33,6 +33,9 @@ public class PauseMenu : MonoBehaviour
     public Toggle fullscreenToggle;
     public Button backButton;
 
+    [Header("Testing (TEMPORARY: untick or delete before the final build)")]
+    public bool showSkipLevelButton = true;   // adds "Skip Level (test)" under Main Menu so solo testers can move on
+
     [Header("Scenes")]
     public string mainMenuScene = "MainMenu";
     public string mouseScheme = "Keyboard&Mouse";
@@ -64,6 +67,7 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
+        if (showSkipLevelButton) AddSkipButton();
         resumeButton.onClick.AddListener(Resume);
         settingsButton.onClick.AddListener(() => ShowPanel(settingsPanel, FirstSetting()));
         backButton.onClick.AddListener(() => ShowPanel(mainPanel, settingsButton.gameObject));
@@ -152,6 +156,29 @@ public class PauseMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SceneManager.LoadScene(mainMenuScene);
+    }
+
+    // TEMPORARY test button: a copy of the Main Menu button (same look, same spot in the list) that loads the next level
+    void AddSkipButton()
+    {
+        var copy = Instantiate(mainMenuButton.gameObject, mainMenuButton.transform.parent);
+        copy.name = "Skip Level (test)";
+        copy.transform.SetSiblingIndex(mainMenuButton.transform.GetSiblingIndex() + 1);
+        var label = copy.GetComponentInChildren<TMPro.TMP_Text>();
+        if (label) label.text = "Skip Level (test)";
+        var button = copy.GetComponent<Button>();
+        button.onClick = new Button.ButtonClickedEvent();   // drop anything copied from Main Menu
+        button.onClick.AddListener(SkipLevel);
+    }
+
+    void SkipLevel()
+    {
+        Time.timeScale = 1f;
+        IsPaused = false;
+        int level = SceneManager.GetActiveScene().buildIndex;
+        if (SaveManager.Instance) SaveManager.Instance.CompleteLevel(level);   // unlocks the next level in the main menu too
+        int next = level + 1;
+        SceneManager.LoadScene(next < SceneManager.sceneCountInBuildSettings ? next : 0);
     }
 
     void QuitGame()

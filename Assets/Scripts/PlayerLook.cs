@@ -33,6 +33,7 @@ public class PlayerLook : MonoBehaviour
     public string mouseScheme = "Keyboard&Mouse";
 
     PlayerInput playerInput;
+    CharacterController body;
     InputAction look, lookX, lookY;
     float yaw, pitch;
 
@@ -44,6 +45,9 @@ public class PlayerLook : MonoBehaviour
         lookX = playerInput.actions.FindAction("LookX");   // only for a controller whose stick shows up as two separate axes
         lookY = playerInput.actions.FindAction("LookY");
         yaw = cameraPivot.eulerAngles.y;
+        body = GetComponent<CharacterController>();
+        // A short near plane so a camera pressed close to a wall doesn't cut into it
+        if (cam.TryGetComponent(out Camera c)) c.nearClipPlane = 0.05f;
     }
 
     void Start()
@@ -80,11 +84,23 @@ public class PlayerLook : MonoBehaviour
         pitch  = Mathf.Clamp(pitch, minPitch, maxPitch);
         cameraPivot.rotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        // 3. Clipping: cast a sphere from the pivot backwards; if it hits a wall, park the camera in front of it
+        // 3. Clipping, in two casts. A cast that STARTS inside a wall can't see that wall, and when the frog
+        //    presses against a wall (or walks on one) the pivot itself can end up inside it. So:
+        //    a) frog's middle -> pivot: if a wall is in between, use the point just before it as the pivot
+        //    b) that pivot -> backwards: the usual check behind the frog
+        Vector3 origin = cameraPivot.position;
+        if (body)
+        {
+            Vector3 mid = body.bounds.center;              // always inside the frog, never inside a wall
+            Vector3 toPivot = origin - mid;
+            if (toPivot.sqrMagnitude > 0.0001f &&
+                Physics.SphereCast(mid, radius, toPivot.normalized, out RaycastHit near, toPivot.magnitude, obstacles, QueryTriggerInteraction.Ignore))
+                origin = mid + toPivot.normalized * near.distance;
+        }
         float d = distance;
-        if (Physics.SphereCast(cameraPivot.position, radius, -cameraPivot.forward,
+        if (Physics.SphereCast(origin, radius, -cameraPivot.forward,
                                out RaycastHit hit, distance, obstacles, QueryTriggerInteraction.Ignore))
             d = hit.distance;
-        cam.position = cameraPivot.position - cameraPivot.forward * d;
+        cam.position = origin - cameraPivot.forward * d;
     }
 }

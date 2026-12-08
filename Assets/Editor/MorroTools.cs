@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 //   Make Heart Pickup     -> builds Prefabs/HeartPickup.prefab and makes every enemy drop it
 //   Build Combat Tutorial -> builds Scenes/CombatTutorial.unity from the layout below (re-runnable)
 // Every run builds from scratch, so to change the level, edit the numbers below and run it again.
-public static class MorroTools
+public static partial class MorroTools   // partial: the level builders live in MorroLevels.cs
 {
     // ---------- asset paths ----------
     const string HeartModel   = "Assets/Platform_Pack_Quar/Powerups and Pickups/FBX/Heart.fbx";
@@ -401,7 +401,7 @@ public static class MorroTools
     const string FrogModel    = "Assets/Allies/Frogman/Frog Man by Polygonal Mind - YWkleQeQka.fbx";
     const string FrogAnimCtrl = "Assets/Allies/Frogman/FrogAnimator.controller";
     const string SF = "Assets/Stylized_Forest/";
-    const string NP = "Assets/Nature_Pack/";
+    const string NP = "Assets/Nature_Pack/FBX/";   // the models sit in the FBX subfolder
 
     [MenuItem("Morro/Build Menu Forest")]
     public static void BuildMenuForest()

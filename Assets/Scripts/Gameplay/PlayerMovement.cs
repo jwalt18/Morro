@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     CharacterController cc;
     AudioSource voice;
     PlayerAttack attack;
+    WallWalker wallWalk;
     float verticalVelocity;
     Vector2 moveInput;
     bool jumpQueued;
@@ -35,6 +36,8 @@ public class PlayerMovement : MonoBehaviour
     {
         cc = GetComponent<CharacterController>();
         attack = GetComponent<PlayerAttack>();   // null on a player without PlayerAttack, which is fine
+        // Every frog can wall walk; add the component if the prefab doesn't have it yet
+        if (!TryGetComponent(out wallWalk)) wallWalk = gameObject.AddComponent<WallWalker>();
 
         if (!jumpSound) jumpSound = Resources.Load<AudioClip>("SFX/frog-croak");
         voice = gameObject.AddComponent<AudioSource>();
@@ -66,6 +69,16 @@ public class PlayerMovement : MonoBehaviour
         if (attack && attack.IsAttacking) move = Vector3.zero;   // plant feet during the swing
 
         if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;   // stick to ground
+
+        // Wall walking: next to an orange-spotted wall in the air -> no falling, a small pull onto the wall.
+        // Jump while on the wall = let go (handled inside WallWalker), so the jump isn't used here.
+        bool onWall = wallWalk.UpdateWall(cc.isGrounded, verticalVelocity, move, jumpQueued, out Vector3 wallPush);
+        if (onWall)
+        {
+            verticalVelocity = 0f;
+            jumpQueued = false;
+            move += wallPush;
+        }
         if (jumpQueued && cc.isGrounded)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
@@ -77,7 +90,7 @@ public class PlayerMovement : MonoBehaviour
         }
         jumpQueued = false;
 
-        verticalVelocity = Mathf.Max(verticalVelocity + gravity * Time.deltaTime, -maxFallSpeed);
+        if (!onWall) verticalVelocity = Mathf.Max(verticalVelocity + gravity * Time.deltaTime, -maxFallSpeed);
 
         Vector3 velocity = move * speed;
         velocity.y = verticalVelocity;

@@ -9,7 +9,11 @@ public class MainMenu : MonoBehaviour
 {
     public Button continueButton;
     public Button newGameButton;
-    public Button[] levelButtons;      // element 0 = Level 1, element 1 = Level 2 ...
+    public Button[] levelButtons;      // element 0 = build index 1 (the tutorial), element 1 = build index 2 ...
+    // Labels for every playable scene in build order (index 1 up to the scene before Ending).
+    // If there are more levels than buttons, the last button is copied for the missing ones.
+    public string[] levelNames = { "Tutorial", "1  Forest", "2  Cave", "3  Mountain", "4  Castle" };
+    public float levelFontSize = 18f;  // level button text size (small enough that "3  Mountain" fits)
     public Slider volumeSlider;        // min 0, max 1
     public Toggle fullscreenToggle;
 
@@ -39,7 +43,8 @@ public class MainMenu : MonoBehaviour
         if (newGameButton)
             newGameButton.onClick.AddListener(NewGame);
 
-        // Level select: lock levels the player hasn't unlocked yet.
+        // Level select: one button per playable scene, locked until the player unlocks it.
+        AddMissingLevelButtons();
         for (int i = 0; i < levelButtons.Length; i++)
         {
             int level = i + 1;   // copy for the lambda
@@ -52,6 +57,45 @@ public class MainMenu : MonoBehaviour
         GameObject first = continueButton && continueButton.interactable ? continueButton.gameObject
                          : newGameButton ? newGameButton.gameObject : null;
         if (first && EventSystem.current) EventSystem.current.SetSelectedGameObject(first);
+    }
+
+    // Playable scenes = everything between the main menu (0) and the Ending (last)
+    static int LevelCount => Mathf.Max(0, SceneManager.sceneCountInBuildSettings - 2);
+
+    void AddMissingLevelButtons()
+    {
+        if (levelButtons == null || levelButtons.Length == 0) return;
+        var list = new System.Collections.Generic.List<Button>(levelButtons);
+        var last = (RectTransform)list[list.Count - 1].transform;
+        // Spacing between buttons (used only if the parent has no layout group to arrange them)
+        Vector2 step = list.Count >= 2 ? last.anchoredPosition - ((RectTransform)list[list.Count - 2].transform).anchoredPosition
+                                       : new Vector2(0f, -last.rect.height - 10f);
+
+        while (list.Count < LevelCount)
+        {
+            var copy = Instantiate(last.gameObject, last.parent);
+            copy.transform.SetSiblingIndex(last.GetSiblingIndex() + 1);
+            var rt = (RectTransform)copy.transform;
+            rt.anchoredPosition = last.anchoredPosition + step;
+            var b = copy.GetComponent<Button>();
+            b.onClick = new Button.ButtonClickedEvent();     // drop the copied button's click
+            list.Add(b);
+            last = rt;
+        }
+        levelButtons = list.ToArray();
+
+        for (int i = 0; i < levelButtons.Length; i++)
+        {
+            levelButtons[i].name = "Level Button " + (i + 1);
+            var label = levelButtons[i].GetComponentInChildren<TMPro.TMP_Text>();
+            if (label)
+            {
+                if (i < levelNames.Length) label.text = levelNames[i];
+                label.enableAutoSizing = false;
+                label.fontSize = levelFontSize;
+            }
+            levelButtons[i].gameObject.SetActive(i < LevelCount);   // hide buttons for levels that aren't in the build
+        }
     }
 
     int ContinueLevel()

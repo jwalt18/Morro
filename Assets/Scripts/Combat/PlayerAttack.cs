@@ -74,6 +74,7 @@ public class PlayerAttack : MonoBehaviour
     void OnAttack(InputValue value)
     {
         if (PauseMenu.IsPaused || !value.isPressed) return;
+        if (TorchItem.HeldBy(gameObject)) return;   // hands full: drop the torch (Interact) to fight
         bufferedUntil = Time.time + inputBuffer;
         TryStartNext();
     }

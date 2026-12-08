@@ -20,18 +20,21 @@ public class PlayerInteractor : MonoBehaviour
 
         IInteractable best = null;
         float bestDist = float.MaxValue;
+        TorchItem holding = TorchItem.HeldBy(gameObject);
 
         // Every collider within reach; the lever needs a collider for this to see it.
         foreach (Collider hit in Physics.OverlapSphere(transform.position, radius))
         {
             var target = hit.GetComponentInParent<IInteractable>();
             if (target == null) continue;
+            if (holding && target is TorchItem) continue;    // carrying a torch: other torches don't count
 
             float d = (hit.transform.position - transform.position).sqrMagnitude;
             if (d < bestDist) { bestDist = d; best = target; }
         }
 
         if (best != null) best.Interact(gameObject);
+        else if (holding) holding.Drop();                   // nothing else to use: Interact drops the torch
     }
 
     // Shows the reach as a yellow sphere when the Player is selected in the editor.
