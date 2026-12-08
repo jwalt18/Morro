@@ -1851,6 +1851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0361ebe2c523d1d49abf3cafa81e0b29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinishZone
+  playersRequired: 0
 --- !u!65 &532544452
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2917,10 +2918,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Click any key or button to join
-
-
-    Move: WASD / stick | Jump: Space / X | Interact: E / A | Attack: Left click / Right trigger | Look around: mouse / Right stick | Pause: esc / + | Stand on plates, pull levers, both frogs reach the finish.'
+  m_text: Click any key or button to join
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2955,7 +2953,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -3393,6 +3391,7 @@ MonoBehaviour:
   - {fileID: 1964236492}
   - {fileID: 418143927}
   lobbyCamera: {fileID: 263235185}
+  checkpointSpacing: {x: 1.5, y: 0, z: 0}
 --- !u!114 &1464874434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4849,6 +4848,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 706621049226605369, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4281019179
+      objectReference: {fileID: 0}
     - target: {fileID: 749133643078300855, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5005,6 +5008,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3527794162836090394, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4281019179
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956173576263091289, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292801530
+      objectReference: {fileID: 0}
     - target: {fileID: 5069908156987395703, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5084,6 +5095,14 @@ PrefabInstance:
     - target: {fileID: 6059706305265034348, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6201938400153818147, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4281019179
+      objectReference: {fileID: 0}
+    - target: {fileID: 6938123545546277932, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4281019179
       objectReference: {fileID: 0}
     - target: {fileID: 7708553682839758556, guid: 841d6cf5d67a5834690b485b87d473d0, type: 3}
       propertyPath: m_AnchorMax.y

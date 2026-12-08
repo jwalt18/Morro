@@ -3,7 +3,12 @@ guid: f8d8415cba8c07b40a1ecd02cfdcbaf9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mushrooms
+    second: {fileID: 2100000, guid: 0ef89b3afe809484abc40361cab5479e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

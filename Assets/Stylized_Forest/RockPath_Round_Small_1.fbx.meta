@@ -3,7 +3,12 @@ guid: f4cb9051b9a16a84dbf941e546472206
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PathRocks
+    second: {fileID: 2100000, guid: 9d6fcce9cb7351c40bb12b9c959e2724, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -17,7 +17,7 @@ MonoBehaviour:
   moveSpeed: 12
   detectRange: 25
   attackRange: 5
-  attackCooldown: 0.75
+  attackCooldown: 1.25
   attackWindup: 0.3
   attackDuration: 0.5
   idleToPatrolDelay: 3

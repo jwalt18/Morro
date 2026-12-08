@@ -28,6 +28,7 @@ public class EnemyBrain : MonoBehaviour
 
     NavMeshAgent agent;
     Health health;
+    Knockback knockback;
     Transform target;                          // nearest player this frame (or null)
     Vector3 spawnPoint;
     float stateTimer;                          // seconds spent in the current state
@@ -42,6 +43,7 @@ public class EnemyBrain : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         health = GetComponent<Health>();
+        knockback = GetComponent<Knockback>();
         if (!animator) animator = GetComponentInChildren<Animator>();
 
         // Data -> components
@@ -63,6 +65,7 @@ public class EnemyBrain : MonoBehaviour
     void Update()
     {
         if (state == State.Dead) return;
+        if (knockback && knockback.Active) return;   // let the push finish before chasing again
 
         stateTimer += Time.deltaTime;
         target = FindNearestPlayer();
@@ -138,7 +141,19 @@ public class EnemyBrain : MonoBehaviour
         {
             damageDealt = true;
             if (target && InRange(stats.attackRange * 1.25f))   // small grace margin
-                target.GetComponent<Health>()?.TakeDamage(stats.damage);
+            {
+                var h = target.GetComponent<Health>();
+                if (h)
+                {
+                    int before = h.Current;
+                    h.TakeDamage(stats.damage);
+                    if (h.Current < before)
+                    {
+                        { if (target.TryGetComponent(out Knockback c_)) c_.Push(transform.position, stats.knockback); }
+                        Sfx.Play("impactSoft_heavy", target.position);   // the frog getting hit
+                    }
+                }
+            }
         }
 
         if (stateTimer >= stats.attackDuration) ChangeState(State.Chase);   // after attack ends
@@ -166,6 +181,8 @@ public class EnemyBrain : MonoBehaviour
         {
             case State.Hiss:
                 SetAnimTrigger("Hiss");
+                if (stats.hissSound)   // 3D sound at the snake, so it's louder for the closer frog
+                    AudioSource.PlayClipAtPoint(stats.hissSound, transform.position, stats.hissVolume);
                 onHiss.Invoke();
                 break;
 

@@ -194,6 +194,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
   target: {fileID: 5803133095653452160}
   slider: {fileID: 4477789628098397218}
+  fullColor: {r: 0.75, g: 0.85, b: 0.67, a: 1}
+  midColor: {r: 0.95, g: 0.84, b: 0.46, a: 1}
+  lowColor: {r: 0.78, g: 0.42, b: 0.4, a: 1}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.15
+  fillToEdges: 1
 --- !u!114 &5135082352473515384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -532,6 +538,7 @@ GameObject:
   - component: {fileID: 5803133095653452160}
   - component: {fileID: 6552301387170469904}
   - component: {fileID: 8498464125053815695}
+  - component: {fileID: 5894931674352130886}
   m_Layer: 0
   m_Name: Rat
   m_TagString: Untagged
@@ -652,13 +659,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a125550489c7f9f48a4cec097fa8bd70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  dropPrefab: {fileID: 664430912988488403, guid: 67c4e2569bd6554438675997d8ad0e6a, type: 3}
+  dropPrefab: {fileID: 846274220071133419, guid: 78262453205e465469149412b993f88c, type: 3}
   dropOffset: {x: 0, y: 0.5, z: 0}
   despawnDelay: 1.5
   onDeathTrigger:
     m_PersistentCalls:
       m_Calls: []
   shrinkOnDeath: 0
+--- !u!114 &5894931674352130886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8347312630864344132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e60db5130589424383ce52d8f140a18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knockback
+  resistance: 1
+  duration: 0.15
 --- !u!1001 &1193076004314643693
 PrefabInstance:
   m_ObjectHideFlags: 0

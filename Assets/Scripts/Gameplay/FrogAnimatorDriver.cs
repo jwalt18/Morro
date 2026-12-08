@@ -12,6 +12,8 @@ public class FrogAnimatorDriver : MonoBehaviour
 
     Animator anim;
     CharacterController cc;
+    Knockback knockback;
+    PlayerAttack attack;
     float airTime;
 
     // Hashing the parameter names once is faster than passing strings every frame.
@@ -22,6 +24,8 @@ public class FrogAnimatorDriver : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         cc = GetComponentInParent<CharacterController>();
+        knockback = GetComponentInParent<Knockback>();
+        attack = GetComponentInParent<PlayerAttack>();
     }
 
     void Update()
@@ -38,7 +42,9 @@ public class FrogAnimatorDriver : MonoBehaviour
         anim.SetBool(GroundedHash, airTime < groundedGrace);
 
         // Face the movement direction, turning smoothly.
-        if (flat.sqrMagnitude > 0.01f)
+        // Being pushed (knockback) or mid-swing: keep facing where we are, don't turn toward the push.
+        bool hold = (knockback && knockback.Active) || (attack && attack.IsAttacking);
+        if (!hold && flat.sqrMagnitude > 0.01f)
         {
             Quaternion target = Quaternion.LookRotation(flat);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
