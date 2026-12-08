@@ -10,23 +10,6 @@ public class SplitScreenJoin : MonoBehaviour
 {
     public Transform[] spawnPoints;        // one empty object per player
     public GameObject lobbyCamera;         // overview camera (+ "Press any button to join" canvas as a child)
-    public Vector3 checkpointSpacing = new Vector3(1.5f, 0f, 0f);   // side-by-side gap when both frogs load at a checkpoint
-
-    int level;
-    bool hasCheckpoint;
-    Vector3 checkpointPos;
-
-    // Record the level (so Continue returns here) and check the save for a checkpoint in THIS level.
-    void Start()
-    {
-        level = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
-        var save = SaveManager.Instance;
-        save.MarkLevelStarted(level);
-
-        var p = save.Data.progress;
-        hasCheckpoint = p.hasCheckpoint && p.checkpointLevel == level;
-        checkpointPos = p.checkpointPosition;
-    }
 
     // Called by PlayerInputManager when a player joins.
     void OnPlayerJoined(PlayerInput player)
@@ -36,7 +19,6 @@ public class SplitScreenJoin : MonoBehaviour
         if (spawnPoints != null && spawnPoints.Length > 0)
         {
             Vector3 spawn = spawnPoints[i % spawnPoints.Length].position;
-            if (hasCheckpoint) spawn = checkpointPos + checkpointSpacing * i;   // Continue: both frogs at the saved checkpoint
             player.GetComponent<PlayerMovement>().Teleport(spawn);
             var respawn = player.GetComponent<PlayerRespawn>();
             if (respawn) respawn.SetRespawn(spawn);
