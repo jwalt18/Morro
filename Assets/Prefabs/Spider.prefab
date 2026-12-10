@@ -729,6 +729,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spider
       objectReference: {fileID: 0}
+    - target: {fileID: 8417361359673230750, guid: e67db7dbbfb9b60478493b001766e7d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2c6876e0b2db8a3478a1616d4c132623, type: 2}
+    - target: {fileID: 8417361359673230750, guid: e67db7dbbfb9b60478493b001766e7d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ced07c82e37876148a42b7ef417bf0d3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

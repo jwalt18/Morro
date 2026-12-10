@@ -181,8 +181,7 @@ public class EnemyBrain : MonoBehaviour
         {
             case State.Hiss:
                 SetAnimTrigger("Hiss");
-                if (stats.hissSound)   // 3D sound at the snake, so it's louder for the closer frog
-                    AudioSource.PlayClipAtPoint(stats.hissSound, transform.position, stats.hissVolume);
+                if (stats.hissSound) PlayHiss();
                 onHiss.Invoke();
                 break;
 
@@ -203,6 +202,21 @@ public class EnemyBrain : MonoBehaviour
                 SetAnimTrigger("Die");
                 break;
         }
+    }
+
+    // Mostly 2D (heard clearly by both frogs), a little 3D so it still comes from the snake's side.
+    // Two layered copies = about twice as loud as one; the clip itself is quiet.
+    void PlayHiss()
+    {
+        var go = new GameObject("Hiss");
+        go.transform.position = transform.position;
+        var src = go.AddComponent<AudioSource>();
+        src.spatialBlend = 0.25f;
+        src.minDistance = 20f;
+        src.volume = stats.hissVolume;
+        src.PlayOneShot(stats.hissSound, 1f);
+        src.PlayOneShot(stats.hissSound, 1f);
+        Destroy(go, stats.hissSound.length + 0.1f);
     }
 
     State AttackOrHiss() => stats.hissDuration > 0f ? State.Hiss : State.Attack;
@@ -232,12 +246,15 @@ public class EnemyBrain : MonoBehaviour
 
     Vector3 NextPatrolPoint()
     {
-        if (patrolPoints != null && patrolPoints.Length > 0)
-        {
-            Vector3 p = patrolPoints[patrolIndex].position;
-            patrolIndex = (patrolIndex + 1) % patrolPoints.Length;   // loop the route
-            return p;
-        }
+        // Waypoints, skipping empty slots: a prefab can't keep links to objects in a scene, so an enemy
+        // placed from a prefab (or copied to another scene) has a list of empty patrol points.
+        if (patrolPoints != null)
+            for (int tries = 0; tries < patrolPoints.Length; tries++)
+            {
+                Transform point = patrolPoints[patrolIndex];
+                patrolIndex = (patrolIndex + 1) % patrolPoints.Length;   // loop the route
+                if (point) return point.position;
+            }
         // No waypoints: random reachable point near spawn.
         Vector3 random = spawnPoint + Random.insideUnitSphere * stats.wanderRadius;
         return NavMesh.SamplePosition(random, out NavMeshHit hit, stats.wanderRadius, NavMesh.AllAreas)

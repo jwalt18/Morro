@@ -559,15 +559,177 @@ public static partial class MorroTools   // partial: the level builders live in 
         EditorUtility.DisplayDialog("Morro", $"Converted {n} material slots on the player, heart and enemy prefabs.", "OK");
     }
 
+    // Final-version pass: every scene in Build Settings + the player, heart, enemy and boss prefabs.
+    // Safe to run again (already-toon materials are skipped). Run it after the level builders.
+    [MenuItem("Morro/Toon/Convert ALL Levels + Prefabs")]
+    public static void ToonEverything()
+    {
+        var shader = FindToonShader(); if (!shader) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        int n = 0;
+        foreach (var entry in EditorBuildSettings.scenes.Where(e => e.enabled && File.Exists(e.path) && !ToonSkipScenes.Contains(e.path)))
+        {
+            var scene = EditorSceneManager.OpenScene(entry.path, OpenSceneMode.Single);
+            n += ToonRenderers(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Renderer>(true)), shader);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        foreach (string path in new[] { "Assets/Prefabs/Player.prefab", HeartPrefab, "Assets/Prefabs/SpiderQueen.prefab", "Assets/Prefabs/GiantWasp.prefab" }.Concat(EnemyPrefabs))
+        {
+            if (!File.Exists(path)) continue;
+            using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
+                n += ToonRenderers(scope.prefabContentsRoot.GetComponentsInChildren<Renderer>(true), shader);
+        }
+        EditorUtility.DisplayDialog("Morro", $"Toon pass done: {n} material slots converted across all levels and prefabs.\nGlowing, cut-out and see-through materials were left as they are.", "OK");
+    }
+
+    // Morro's own toon shader (Assets/Shaders/MorroToon.shader). The Unity Toon Shader package was removed:
+    // its 0.13.4-preview doesn't compile on Unity 6000.6 / URP 17.6 ("redefinition of '_Surface'"), so every
+    // material converted to it rendered pink.
+    const string ToonShaderName = "Morro/Toon";
+    // Scenes that keep their original (URP Lit) look: the cave's textured dungeon walls read better without toon bands.
+    static readonly string[] ToonSkipScenes = { "Assets/Scenes/Level2.unity" };
+
+    // Toon copy -> the material it was copied from (the file name ends in the first 6 characters of the source's ID)
+    static Material SourceOfToon(Material toonMat, string toonPath, Dictionary<string, string> sources)
+    {
+        string name = Path.GetFileNameWithoutExtension(toonPath);
+        string key = name.Substring(name.LastIndexOf('_') + 1);
+        if (!sources.TryGetValue(key, out var srcPath)) return null;
+        string srcName = toonMat.name.EndsWith(" (Toon)") ? toonMat.name.Substring(0, toonMat.name.Length - 7) : toonMat.name;
+        var all = AssetDatabase.LoadAllAssetsAtPath(srcPath).OfType<Material>().ToList();
+        return all.FirstOrDefault(x => x.name == srcName) ?? all.FirstOrDefault();
+    }
+
+    static Dictionary<string, string> MaterialSources()
+    {
+        var sources = new Dictionary<string, string>();
+        foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets" }).Concat(AssetDatabase.FindAssets("t:Model", new[] { "Assets" })))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (path.StartsWith(ToonFolder)) continue;
+            string key = guid.Substring(0, 6);
+            if (!sources.ContainsKey(key)) sources[key] = path;
+        }
+        return sources;
+    }
+
+    // Puts the original materials back on everything in the open scene (used for the cave).
+    [MenuItem("Morro/Toon/Undo Toon in Open Scene")]
+    public static void UndoToonOpenScene() { int n = UndoToon(SceneManager.GetActiveScene()); EditorUtility.DisplayDialog("Morro", $"Put back {n} original materials. Save the scene to keep it.", "OK"); }
+
+    public static int UndoToon(Scene scene)
+    {
+        var sources = MaterialSources();
+        int n = 0;
+        foreach (var r in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Renderer>(true)))
+        {
+            var mats = r.sharedMaterials;
+            bool changed = false;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                var m = mats[i];
+                if (!m) continue;
+                string path = AssetDatabase.GetAssetPath(m);
+                if (!path.StartsWith(ToonFolder)) continue;
+                var src = SourceOfToon(m, path, sources);
+                if (!src) continue;
+                mats[i] = src; changed = true; n++;
+            }
+            if (changed) { Undo.RecordObject(r, "Undo toon"); r.sharedMaterials = mats; EditorUtility.SetDirty(r); }
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        return n;
+    }
+
+    // Art bible pass: every text in every level, menu and prefab uses the art bible font (Kenney Future).
+    [MenuItem("Morro/Art Bible Pass (fonts)")]
+    public static void ArtBibleFonts()
+    {
+        var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
+        if (!font) { EditorUtility.DisplayDialog("Morro", "Font not found: " + Font, "OK"); return; }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        int n = 0;
+        foreach (var entry in EditorBuildSettings.scenes.Where(e => File.Exists(e.path)))
+        {
+            var scene = EditorSceneManager.OpenScene(entry.path, OpenSceneMode.Single);
+            foreach (var t in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<TMP_Text>(true)))
+                if (t.font != font) { Undo.RecordObject(t, "Font"); t.font = font; EditorUtility.SetDirty(t); n++; }
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
+                foreach (var t in scope.prefabContentsRoot.GetComponentsInChildren<TMP_Text>(true))
+                    if (t.font != font) { t.font = font; n++; }
+        }
+        EditorUtility.DisplayDialog("Morro", $"Art bible pass: {n} texts switched to Kenney Future.", "OK");
+    }
+
+    static Shader ToonShaderOrNull()
+    {
+        var s = Shader.Find(ToonShaderName);
+        return s && s.isSupported && !ShaderUtil.ShaderHasError(s) ? s : null;   // isSupported: Unity can also drop a shader without an "error"
+    }
+
     static Shader FindToonShader()
     {
-        foreach (string name in new[] { "Toon", "Toon/Toon", "Universal Render Pipeline/Toon" })
-        {
-            var s = Shader.Find(name);
-            if (s) return s;
-        }
-        EditorUtility.DisplayDialog("Morro", "Unity Toon Shader not found.\nCheck the package installed (Window > Package Manager > Unity Toon Shader) and the Console has no shader errors.", "OK");
+        var s = ToonShaderOrNull();
+        if (s) return s;
+        EditorUtility.DisplayDialog("Morro", "The Morro/Toon shader is missing or has errors (see the Console).\nNothing was converted, so nothing turns pink.", "OK");
         return null;
+    }
+
+    // Fixes pink AND white toon materials.
+    //  1. Every material in Assets/ToonMaterials gets its texture and colour back from the material it was copied
+    //     from (the source's ID is in the file name, e.g. Bark_NormalTree_079b2b = first 6 characters of its ID).
+    //     The first version of this tool wiped them to white; this undoes that.
+    //  2. Any material whose shader is missing, broken or the old Toon package gets Morro/Toon, or URP Lit if
+    //     Morro/Toon can't run. Texture and colour are only written when they could be read, never replaced by blanks.
+    [MenuItem("Morro/Toon/Repair Pink or White Materials")]
+    public static void RepairPink()
+    {
+        var toon = ToonShaderOrNull();
+        var lit = Shader.Find("Universal Render Pipeline/Lit");
+        var target = toon ? toon : lit;
+
+        // Source materials by the first 6 characters of their ID
+        var sources = MaterialSources();
+
+        int restored = 0, switched = 0, noSource = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!m) continue;
+            bool isToonCopy = path.StartsWith(ToonFolder);
+            string sn = m.shader ? m.shader.name : "";
+            bool broken = !m.shader || sn.StartsWith("Toon") || sn == "Hidden/InternalErrorShader" || ShaderUtil.ShaderHasError(m.shader) || !m.shader.isSupported;
+            if (!isToonCopy && !broken) continue;
+
+            if (broken || (isToonCopy && m.shader != target)) { m.shader = target; switched++; }
+
+            if (isToonCopy)
+            {
+                Material src = SourceOfToon(m, path, sources);
+                if (src)
+                {
+                    Texture tex = src.HasProperty("_BaseMap") ? src.GetTexture("_BaseMap") : src.HasProperty("_MainTex") ? src.GetTexture("_MainTex") : null;
+                    Color col = src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor") : src.HasProperty("_Color") ? src.GetColor("_Color") : Color.white;
+                    if (m.HasProperty("_BaseMap")) { m.SetTexture("_BaseMap", tex); m.SetTextureScale("_BaseMap", src.HasProperty("_BaseMap") ? src.GetTextureScale("_BaseMap") : Vector2.one); }
+                    if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", col);
+                    restored++;
+                }
+                else noSource++;
+            }
+            EditorUtility.SetDirty(m);
+        }
+        AssetDatabase.SaveAssets();
+        EditorUtility.DisplayDialog("Morro",
+            $"Shader used: {(toon ? "Morro/Toon" : "URP Lit (Morro/Toon can't run here: select Assets/Shaders/MorroToon.shader and send me the errors shown in its Inspector)")}\n" +
+            $"Toon materials given their texture and colour back: {restored}\nWithout a source to copy from (left as they are): {noSource}\nMaterials switched to the working shader: {switched}", "OK");
     }
 
     static int ToonRenderers(IEnumerable<Renderer> renderers, Shader toon)
@@ -585,6 +747,11 @@ public static partial class MorroTools   // partial: the level builders live in 
                 if (!src || src.shader == toon) continue;
                 string sn = src.shader.name;
                 if (!sn.Contains("Lit") || sn.Contains("Unlit")) continue;   // only lit surfaces; keep unlit signs, UI, skies
+                // Glowing (wall-walk spots, fire), cut-out (leaves) and see-through materials stay URP Lit:
+                // the toon copy would lose the glow, turn leaves into solid squares and make glass opaque.
+                if (src.IsKeywordEnabled("_EMISSION") || src.IsKeywordEnabled("_ALPHATEST_ON") ||
+                    (src.HasProperty("_AlphaClip") && src.GetFloat("_AlphaClip") > 0.5f) ||
+                    (src.HasProperty("_Surface") && src.GetFloat("_Surface") > 0.5f)) continue;
                 mats[i] = ToonCopy(src, toon);
                 changed = true; count++;
             }

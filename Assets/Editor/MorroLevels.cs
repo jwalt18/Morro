@@ -47,42 +47,45 @@ public static partial class MorroTools
     // NPC lines (Abuelo Coqui, the old coqui historian from the World Building Atlas).
     // Edit freely: they're also editable per level in the NPC's Inspector after building.
     // =====================================================================
+    // The world story is told once, in full, by the intro (IntroStory). Abuelo's lines are about where the
+    // frogs are NOW and what to do next, written to work for one player or two.
+    static readonly string[] IntroPages =
+    {
+        "El Yunque, Puerto Rico.\n\nA rainforest of rivers, mist and mountains, home to more creatures than anyone can count.",
+        "Five years ago, humans walked its trails. They built paths, gates and towers.\n\nWhen they left, they left their things behind.",
+        "The animals made the ruins their homes. The coqui frogs, the smallest singers of the forest, learned to work the humans' old levers and stone plates.",
+        "Two years ago a great snake rose in the Elfin Mountains. The coquis and their neighbours drove it away, but many were lost.",
+        "Soon after, a guardian came to the old castle beyond the mountain. Its blessings brought peace, and the forest has sung its praise every night since.",
+        "Last night, two young coquis saw the guardian in the moonlight... doing something strange.\n\nTonight they set out to learn the truth. First, they must learn to fight.",
+    };
     static readonly string[] ForestLines =
     {
-        "Ah, young ones. Come, sit a moment. I am Abuelo Coqui, keeper of this forest's stories.",
-        "Five summers ago the humans walked these trails. They left their things behind: levers, gates, stone plates. We frogs have learned to use them.",
-        "Two years ago an evil snake was driven out of the Elfin Mountain. Many coquis were lost before it fled.",
-        "Since then a guardian in the castle beyond the mountain has blessed us with peace. Or so we are told.",
-        "But you saw it too, didn't you? The guardian doing something... odd. I fear our peace is a story with a missing page.",
-        "The hedge between us splits the path in two. You each walk your own side, but you cannot finish alone.",
-        "The stone plate on one side opens the gate on the OTHER side. Stand on it so your friend can pass, then they pull the lever to open yours.",
-        "The water is too wide to jump. But where a wall wears bright orange spots, a coqui's feet can hold. Jump beside it and walk along it. Jump again to let go.",
-        "Meet at the flags at the forest's edge. The cave comes next.",
+        "You saw it too? Then I am not just an old frog seeing things.",
+        "To reach the castle you must cross my forest. The humans' gates still block the path.",
+        "Pull the lever on your side. If a friend walks with you, the lever opens THEIR gate, and the stone plate on their side opens yours.",
+        "The rivers are too wide to jump. Look for the glowing orange spots on the hedge, jump beside it and walk along it.",
+        "Meet me past the flags. The cave is the only way to the mountain.",
     };
     static readonly string[] CaveLines =
     {
-        "Careful now. This cave was a human tunnel once. Now it belongs to the spiders.",
-        "The passages twist like an old vine. Remember your turns.",
-        "Watch the floor. The spikes rise and fall on a rhythm. Wait for them to drop, then hop across.",
-        "Some doors only open from the other side. If one of you is stuck, the other may hold the key.",
-        "Find the flag at the far end of the maze. The Elfin Mountain waits beyond.",
+        "The spiders moved into this cave when the humans left. Lately there are far more of them than there should be.",
+        "Reach the old exit at the far end. It opens the gate between the tunnels, so you can go on together.",
+        "Something big nests past the exit. Hearts grow in its den if you need them.",
+        "The map in the corner fills in as you explore. Use it.",
     };
     static readonly string[] MountainLines =
     {
-        "The Elfin Mountain. I was born on these slopes, long before the fog.",
-        "This fog rolled in when the guardian came. Without light, you will walk in circles until morning.",
-        "Take a torch. Hold its flame close to a lantern and it will catch.",
-        "But a frog holding a torch cannot fight. Drop it with Interact when you must, and guard each other.",
-        "Light every lantern on the trail and the old gate at the summit will open.",
-        "And listen. That hissing in the fog... I have heard it before. Two years ago.",
+        "This fog came the same week the guardian did. I do not think that is chance.",
+        "Carry a torch to each of the five lanterns on the trail. A frog holding a torch cannot fight: drop it with Interact when you must.",
+        "The old gates on this trail only open once the beasts in front of them are beaten.",
+        "At the summit a giant wasp guards the road to the castle. When it stops and crouches, it is about to leap. Move!",
     };
     static readonly string[] CastleLines =
     {
         "So it is true. The guardian is the snake we drove from the mountain. It never left. It only changed its name.",
-        "Your fists will not hurt it. Its scales are too thick.",
-        "But look up. The humans hung a great axe over this hall, held by three ropes.",
-        "Each lever cuts one rope. Pull all three and let the axe fall.",
-        "Stay out of its reach. When it rears back and hisses, it is about to strike. Dodge the venom it spits from afar.",
+        "Your fists will not pierce its scales. But the humans hung a great axe above this hall, held back by three ropes.",
+        "Pull the three levers to cut them. One lever is locked behind a gate; the stone plate opens it.",
+        "When the first rope falls it will call its brood. Stay out of reach when it rears up and hisses.",
         "Go, little ones. Finish the story I could not.",
     };
 
@@ -155,7 +158,22 @@ public static partial class MorroTools
         }
 
         RebakeNavMesh(level.GetComponent<NavMeshSurface>(), TutorialData + "/NavMesh-CombatTutorial.asset");
+        ToonPass(scene);
         Save(scene, TutorialPath, "Added the wall-walk section to the combat tutorial (gap at z 186-202, finish moved to z 228).");
+    }
+
+    [MenuItem("Morro/Levels/2b Tutorial: Add Story Intro")]
+    public static void TutorialIntro()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EnsureResourcesFont();
+        var scene = EditorSceneManager.OpenScene(TutorialPath, OpenSceneMode.Single);
+        foreach (var old in scene.GetRootGameObjects().Where(g => g.name == "Story Intro")) Object.DestroyImmediate(old);
+        var intro = new GameObject("Story Intro").AddComponent<IntroStory>();
+        intro.pages = IntroPages;
+        intro.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
+        ToonPass(scene);
+        Save(scene, TutorialPath, "Added the story intro to the tutorial. It shows after New Game (Play the tutorial directly: clear it with Edit > Clear All PlayerPrefs to see it again).");
     }
 
     // =====================================================================
@@ -168,14 +186,15 @@ public static partial class MorroTools
     public static void BuildForest()
     {
         if (!ConfirmNew(Level1Path)) return;
+        EnsureResourcesFont();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);   // nothing open while the file is replaced
         File.Copy(DemoLevel, Level1Path, true);                                        // keeps Level1's .meta, so its ID stays the same
         AssetDatabase.ImportAsset(Level1Path);
         var scene = EditorSceneManager.OpenScene(Level1Path, OpenSceneMode.Single);
         var join = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<SplitScreenJoin>(true)).FirstOrDefault(j => j);
 
-        var grass = LMat("ForestGrass", new Color32(118, 166, 92, 255));
-        var hedge = LMat("Hedge", new Color32(58, 102, 52, 255));
+        var grass = TexMat("ForestGrass", "Assets/Textures/Stylized_Forest/Grass.png", new Vector2(30, 6), new Color32(190, 220, 160, 255));
+        var hedge = TexMat("Hedge", "Assets/Textures/Stylized_Forest/Leaves_NormalTree.png", new Vector2(40, 3), new Color32(120, 170, 100, 255));
         var bark  = LMat("ForestWood", new Color32(120, 84, 52, 255));
         var water = LMat("Stream", new Color32(80, 150, 185, 255));
         var stone = LMat("ForestStone", new Color32(140, 140, 132, 255));
@@ -197,6 +216,34 @@ public static partial class MorroTools
             FlagAt(CheckFlag, new Vector3(Mathf.Sign(go.transform.position.x) * 90f, 0, go.transform.position.z + 2f), 2.5f);
         var finish = Find(scene, "FinishZone");
         if (finish) foreach (float x in new[] { -50f, 50f }) FlagAt(GoalFlag, new Vector3(x, 0, finish.transform.position.z), 3f);
+
+        // Lever and plate swapped so ONE player can finish (and two still need each other):
+        //   - the lever now stands in player 1's lane, BEFORE gate A
+        //       2 players: it opens gate B (player 2's gate)      1 player: it opens gate A (and B)
+        //   - the plate now sits in player 2's lane, PAST gate B: player 2 stands on it to open gate A for player 1
+        var gateA = Find(scene, "GateA") ? Find(scene, "GateA").GetComponent<Gate>() : null;
+        var gateB = Find(scene, "GateB") ? Find(scene, "GateB").GetComponent<Gate>() : null;
+        var leverGo = Find(scene, "LeverB");
+        var plateGo = Find(scene, "PressurePlateA");
+        if (gateA && gateB && leverGo && plateGo)
+        {
+            leverGo.transform.position = new Vector3(gateA.transform.position.x + 7f, leverGo.transform.position.y, -8f);
+            var lever = leverGo.GetComponent<Lever>();
+            lever.gates = new[] { gateB };
+            lever.soloGates = new[] { gateA, gateB };
+            plateGo.transform.position = new Vector3(plateGo.transform.position.x, plateGo.transform.position.y, 12f);
+            var plateComp = plateGo.GetComponent<PressurePlate>();
+            plateComp.gates = new[] { gateA };
+            EditorUtility.SetDirty(lever); EditorUtility.SetDirty(plateComp);
+            // The gates' only collider was a small child box, so a frog could jump through the gap: one solid box on the gate itself
+            foreach (var g in new[] { gateA, gateB })
+            {
+                if (!g.GetComponent<BoxCollider>()) g.gameObject.AddComponent<BoxCollider>();
+                var temp = g.GetComponentsInChildren<Renderer>().FirstOrDefault(r => r.name.Contains("(temp)"));
+                if (temp) DressGate(temp.gameObject, CastleGate);       // real gate model instead of the grey block
+            }
+        }
+        else Debug.LogWarning("[Morro] Forest: GateA/GateB/LeverB/PressurePlateA not all found; lever and plate not moved.");
 
         // Wall walking over each river: an orange-spotted stretch of the middle hedge (spots on both faces = both lanes)
         var walk = new GameObject("WallWalk Hedges");
@@ -242,7 +289,8 @@ public static partial class MorroTools
         if (sky) RenderSettings.skybox = sky;
         SetDaylight(scene, new Color32(255, 236, 200, 255), 1.2f, new Color32(196, 210, 165, 255), 0.006f);
         EnsureJoinPrompt(scene, join);
-        Save(scene, Level1Path, "Built Level 1 from DemoLevel (forest look, wall-walk hedges over both rivers, 2 NPCs).");
+        ToonPass(scene);
+        Save(scene, Level1Path, "Built Level 1 from DemoLevel (forest look, wall-walk hedges over both rivers, 2 NPCs, solo-friendly lever).");
         AddToBuildSettings(Level1Path, 2);
     }
 
@@ -261,10 +309,11 @@ public static partial class MorroTools
     //    moves spawns and spiders to match, rebakes the NavMesh, swaps the finish for the tutorial's flag,
     //    adds spike traps in the corridors, the pause menu and the NPC.
     // =====================================================================
-    [MenuItem("Morro/Levels/4  Level 2 Cave (double size, flag, traps, NPC)")]
+    [MenuItem("Morro/Levels/4  Level 2 Cave (maze, minimap, Spider Queen)")]
     public static void FixCave()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EnsureResourcesFont();
         var scene = EditorSceneManager.OpenScene(Level2Path, OpenSceneMode.Single);
         if (Find(scene, "Maze (x2)"))
         {
@@ -321,34 +370,145 @@ public static partial class MorroTools
         foreach (var gate in gates) gate.gameObject.SetActive(true);
         foreach (var s in surfaces) RebakeNavMesh(s, "Assets/Scenes/Level2/NavMesh-" + s.gameObject.name + ".asset");
 
-        // Finish: the flag at the walkable spot closest to where the old finish strip was (the west edge)
-        Vector3 flagPos = oldFinishPos;
+        // The old exit: the walkable spot closest to where the old finish strip was (the west edge)
+        Vector3 exitPos = oldFinishPos;
         if (walkable.Count > 0)
         {
             var best = walkable.OrderBy(p => Mathf.Abs(p.x - oldFinishPos.x)).First();
-            flagPos = new Vector3(best.x, floorY, best.z);
+            exitPos = new Vector3(best.x, floorY, best.z);
             if (NavMesh.FindClosestEdge(best, out NavMeshHit e, NavMesh.AllAreas) && e.distance < 2f)
-                flagPos += (best - e.position).normalized * (2f - e.distance);      // off the wall a little
+                exitPos += (best - e.position).normalized * (2f - e.distance);      // off the wall a little
         }
-        else Debug.LogWarning("[Morro] Couldn't work out which spots are reachable; flag placed where the old finish was.");
-        AddFinish(flagPos);
-        spots = walkable.Count > 0 ? walkable : spots;     // traps only where players can actually go
+        else Debug.LogWarning("[Morro] Couldn't work out which spots are reachable; using the old finish position.");
 
-        // Spike traps: in corridor middles (2+ m from any wall), away from spawns, the flag and each other
-        var avoid = new List<Vector3> { flagPos };
-        if (join) avoid.AddRange(join.spawnPoints.Where(t => t).Select(t => t.position));
-        var traps = new GameObject("SpikeTraps");
-        var rng = new System.Random(5);
-        int placed = 0;
-        foreach (var p in spots.OrderBy(_ => rng.Next()))
+        // 1. The bars "bars.002" and "bars.002 (2)" (with the rows stacked above them) become two sliding gates.
+        //    The corridor between them is the way to the Spider Queen's den. They open with TWO levers:
+        //    one at player 2's old exit, one near the middle of the maze (0, 0, 0) for player 1. One player: either lever.
+        var barParts = maze.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("bars.002")).ToList();
+        var columns = barParts.GroupBy(t => Mathf.Round(t.position.z)).OrderBy(gp => gp.Key).ToList();
+        var barGates = new List<Gate>();
+        foreach (var col in columns)
         {
-            if (placed >= 10) break;
-            if (!NavMesh.FindClosestEdge(p, out NavMeshHit edgeHit, NavMesh.AllAreas) || edgeHit.distance < 2f) continue;
-            if (avoid.Any(a => Flat(a - p) < 14f)) continue;
-            AddSpikeTrap(traps, new Vector3(p.x, floorY, p.z), placed * 0.7f);
-            avoid.Add(p);
-            placed++;
+            var holder = new GameObject($"Bars Gate (z {col.Key:0})");
+            holder.transform.SetParent(maze.transform, false);
+            holder.transform.position = new Vector3(col.First().position.x, floorY, col.Key);
+            foreach (var t in col) t.SetParent(holder.transform, true);
+            var g = holder.AddComponent<Gate>();
+            g.openOffset = new Vector3(0, -12f, 0);           // in the maze's 2x space: sinks 24 m, out of sight under the floor
+            g.speed = 6f;
+            barGates.Add(g);
         }
+        if (barGates.Count < 2) Debug.LogWarning($"[Morro] Cave: expected 2 columns of bars.002, found {barGates.Count}.");
+        float barsX = barParts.Count > 0 ? barParts.Average(t => t.position.x) : 0f;
+        float zLow = columns.Count > 0 ? columns.First().Key : 0f, zHigh = columns.Count > 1 ? columns.Last().Key : zLow + 6f;
+        float zMid = (zLow + zHigh) / 2f;
+
+        // Which way does the corridor between the bars run? Bake with the bars open and follow it both ways along x.
+        foreach (var g in barGates) g.gameObject.SetActive(false);
+        foreach (var s in surfaces) s.BuildNavMesh();
+        var mazeBounds = RenderBounds(maze);
+        float Reach(int dir)
+        {
+            float x = barsX, last = barsX;
+            for (int step = 0; step < 200; step++)
+            {
+                x += dir * 2f;
+                if (!NavMesh.SamplePosition(new Vector3(x, floorY, zMid), out NavMeshHit hh, 1.5f, NavMesh.AllAreas) || Mathf.Abs(hh.position.y - floorY) > 1.5f) break;
+                last = x;
+            }
+            return last;
+        }
+        float endPlus = Reach(1), endMinus = Reach(-1);
+        // choose the end closer to the maze's outer edge (that's where the route leaves the maze)
+        int dx = (mazeBounds.max.x - endPlus) <= (endMinus - mazeBounds.min.x) ? 1 : -1;
+        float corridorEnd = dx > 0 ? endPlus : endMinus;
+        float edgeX = dx > 0 ? mazeBounds.max.x : mazeBounds.min.x;
+        foreach (var g in barGates) g.gameObject.SetActive(true);
+
+        // Levers
+        var leverP2 = MakeLever(exitPos, "Lever (player 2, old exit)");
+        Vector3 p1Spot = new Vector3(0, floorY, 0);
+        if (NavMesh.SamplePosition(p1Spot, out NavMeshHit p1Hit, 10f, NavMesh.AllAreas)) p1Spot = p1Hit.position;
+        var leverP1 = MakeLever(p1Spot, "Lever (player 1, middle)");
+        var bothLevers = new GameObject("Bars Gates (both levers)").AddComponent<MultiLeverGate>();
+        bothLevers.levers = new[] { leverP1, leverP2 };
+        bothLevers.gates = barGates.ToArray();
+        bothLevers.message = "The bars slide open! Follow the corridor between them.";
+        var nest = new GameObject("Spider Nest (near the exit)");
+        nest.transform.position = exitPos;
+        var nestSpawn = nest.AddComponent<EnemySpawner>();
+        nestSpawn.prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Spider.prefab");
+        nestSpawn.interval = 20f; nestSpawn.maxAlive = 3; nestSpawn.spawnRadius = 10f; nestSpawn.activateRadius = 30f;
+
+        // 2. From the corridor's end, a 5 m opening through the maze's outer wall into the Spider Queen's den.
+        //    Only wall pieces between the corridor's end and the outer edge are switched off.
+        var den = new GameObject("Spider Den");
+        var denStone = LMat("DenStone", new Color32(70, 62, 66, 255));
+        var denFloor = LMat("DenFloor", new Color32(58, 52, 50, 255));
+        float cutFrom = Mathf.Min(corridorEnd, edgeX), cutTo = Mathf.Max(corridorEnd, edgeX);
+        var carve = new Bounds(new Vector3((cutFrom + cutTo) / 2f + dx * 1.5f, floorY + 3f, zMid), new Vector3(cutTo - cutFrom + 3f, 5f, 4.5f));
+        int carved = 0;
+        foreach (var r in maze.GetComponentsInChildren<Renderer>())
+        {
+            var b = r.bounds;
+            if (!b.Intersects(carve) || b.size.y < 2f || b.min.y > floorY + 4f) continue;   // floors and the ceiling stay
+            if (r.GetComponentInParent<Gate>()) continue;                                   // never the bars gates
+            r.gameObject.SetActive(false);
+            carved++;
+        }
+        foreach (var c in maze.GetComponentsInChildren<Collider>())
+        {
+            var b = c.bounds;
+            if (b.Intersects(carve) && b.size.y >= 2f && b.min.y <= floorY + 4f && !c.GetComponentInParent<Gate>()) c.enabled = false;
+        }
+        Vector3 denC = new Vector3(edgeX + dx * 34f, floorY, zMid);
+        float nearSide = denC.x - dx * 22f;          // the den wall facing the maze
+        Box("Den Tunnel Floor", den, new Vector3((corridorEnd + nearSide) / 2f, floorY - 0.5f, zMid), new Vector3(Mathf.Abs(nearSide - corridorEnd) + 2f, 1, 6), denFloor);
+        foreach (float side in new[] { -1f, 1f })
+            Box("Den Tunnel Wall", den, new Vector3((edgeX + nearSide) / 2f, floorY + 5f, zMid + side * 3.5f), new Vector3(Mathf.Abs(nearSide - edgeX) + 1f, 10, 1), denStone);
+        Box("Den Floor", den, denC + new Vector3(0, -0.5f, 0), new Vector3(44, 1, 44), denFloor);
+        Box("Den Wall N", den, denC + new Vector3(0, 6, 22.5f), new Vector3(46, 12, 1), denStone);
+        Box("Den Wall S", den, denC + new Vector3(0, 6, -22.5f), new Vector3(46, 12, 1), denStone);
+        foreach (float side in new[] { -1f, 1f })
+        {
+            Box("Den Wall (maze side)", den, denC + new Vector3(-dx * 22.5f, 6, side * 13.5f), new Vector3(1, 12, 18), denStone);   // 8 m doorway in the middle
+            Box("Den Wall (far side)", den, denC + new Vector3(dx * 22.5f, 6, side * 13.5f), new Vector3(1, 12, 18), denStone);
+        }
+        var denGate = AddGate("Den Gate", den, denC + new Vector3(dx * 22.5f, 6, 0), new Vector3(1.5f, 12, 9), denStone);
+        Box("Alcove Floor", den, denC + new Vector3(dx * 29.5f, -0.5f, 0), new Vector3(14, 1, 10), denFloor);
+        foreach (float side in new[] { -1f, 1f }) Box("Alcove Wall", den, denC + new Vector3(dx * 29.5f, 6, side * 5.5f), new Vector3(14, 12, 1), denStone);
+        Box("Alcove Back", den, denC + new Vector3(dx * 37f, 6, 0), new Vector3(1, 12, 12), denStone);
+        foreach (var t in new[] { new Vector3(18, 0, 18), new Vector3(-18, 0, 18), new Vector3(18, 0, -18), new Vector3(-18, 0, -18) })
+            Flame(den.transform, 2.5f, 0.45f, 18f, 4f).transform.position = denC + t + Vector3.up * 2.5f;
+        DressGate(denGate.gameObject, DungeonBars);
+
+        foreach (var s in surfaces) RebakeNavMesh(s, "Assets/Scenes/Level2/NavMesh-" + s.gameObject.name + ".asset");
+
+        AddCheckpointAt("Checkpoint (den tunnel)", new Vector3(edgeX - dx * 2f, floorY, zMid), 2.5f);
+        var queen = AddSpiderQueen(denC + new Vector3(dx * 6f, 0, 0));
+        var denWake = new GameObject("Den Entrance (wakes the Queen)");
+        denWake.transform.position = new Vector3(nearSide + dx * 3f, floorY, zMid);
+        var dwc = denWake.AddComponent<BoxCollider>(); dwc.isTrigger = true; dwc.center = new Vector3(0, 2, 0); dwc.size = new Vector3(4, 4, 10);
+        denWake.AddComponent<ZoneTrigger>().wakeBosses = new[] { queen.GetComponent<BossSleep>() };
+        var arena = new GameObject("Den Gate Opener").AddComponent<ArenaGate>();
+        arena.enemies = new[] { queen };
+        arena.gates = new[] { denGate };
+        arena.message = "The Spider Queen is beaten. The gate is open!";
+        foreach (var h in new[] { new Vector3(16, 0.8f, 16), new Vector3(16, 0.8f, -16), new Vector3(-16, 0.8f, 16), new Vector3(-16, 0.8f, -16) })
+            AddHeart(denC + h);
+        Vector3 flagPos = denC + new Vector3(dx * 31f, 0, 0);
+        AddFinish(flagPos);
+
+        // Wider, higher camera for the maze, and the explored-areas minimap
+        var cam = new GameObject("Level Camera (maze)").AddComponent<LevelCamera>();
+        cam.distance = 9f; cam.minPitch = 15f; cam.maxPitch = 75f;
+        var mapB = mazeBounds; mapB.Encapsulate(den.GetComponentsInChildren<Renderer>().Select(r => r.bounds.min).DefaultIfEmpty(mapB.min).Aggregate((a, b) => Vector3.Min(a, b)));
+        var map = new GameObject("Maze Minimap").AddComponent<MazeMinimap>();
+        map.bounds = mapB;
+        map.floorY = floorY;
+        map.landmarks = new[] { leverP1.transform, leverP2.transform };
+        map.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
+        if (!Find(scene, "KillZone (safety net)")) AddKillZone(new Vector3(0, floorY - 15f, 0), new Vector3(600, 2, 600));
 
         if (!Object.FindAnyObjectByType<global::PauseMenu>(FindObjectsInactive.Include)) AddPauseMenu(scene);
         // One NPC per player half (the bars keep them apart at the start)
@@ -362,8 +522,9 @@ public static partial class MorroTools
         }
         EnsureJoinPrompt(scene, join);
 
-        Save(scene, Level2Path, $"Level 2: maze doubled, flag at {flagPos:F0} (reachable from {(both.Count > 0 ? "both spawns" : "one spawn only")}), " +
-                                $"{placed} spike traps, {barred} bar pieces made solid, NPCs added.\n\nWalk it once to check the flag and traps.");
+        // (no toon pass here: the cave keeps its textured dungeon look)
+        Save(scene, Level2Path, $"Level 2: maze doubled; {barGates.Count} bars gates opened by the levers at the old exit {exitPos:F0} and the middle {p1Spot:F0}; " +
+                                $"the corridor between the bars runs {(dx > 0 ? "east" : "west")} to x {corridorEnd:F0}; {carved} wall pieces cut from there to the den; flag behind the den gate at {flagPos:F0}.\n\nWalk it once: the opening should start at the END of the bars corridor.");
     }
 
     // =====================================================================
@@ -387,9 +548,10 @@ public static partial class MorroTools
         }
         Backup(Level3Path);
 
-        const float half = 34f, cliffH = 22f, zMin = -10f, zMax = 144f;
-        var rock  = LMat("MountainRock", new Color32(92, 96, 100, 255));
-        var soil  = LMat("MountainGround", new Color32(78, 92, 70, 255));
+        EnsureResourcesFont();
+        const float half = 34f, cliffH = 22f, zMin = -10f, zMax = 196f;    // the wasp arena runs from z 132 to 180
+        var rock  = TexMat("MountainRock", "Assets/Textures/Stylized_Forest/Rocks_Diffuse.png", new Vector2(12, 4), new Color32(150, 150, 155, 255));
+        var soil  = TexMat("MountainGround", "Assets/Textures/Stylized_Forest/PathRocks_Diffuse.png", new Vector2(14, 40), new Color32(140, 150, 130, 255));
         var wood  = LMat("MountainWood", new Color32(110, 78, 50, 255));
         var spot  = LMat("MountainStone", new Color32(120, 118, 112, 255));
 
@@ -447,6 +609,17 @@ public static partial class MorroTools
         var summit = AddGate("Summit Gate", trail, new Vector3(0, cliffH / 2, 128f), new Vector3(8, cliffH, 2), wood);
         summit.openOffset = new Vector3(0, -cliffH - 0.5f, 0);
 
+        // Combat gates in the openings at z 56 and z 86: they open once that zone's enemies are beaten
+        var combatGate2 = AddGate("Combat Gate (z56)", trail, new Vector3(-24f, cliffH / 2, 56f), new Vector3(8, cliffH, 2.5f), wood);
+        var combatGate3 = AddGate("Combat Gate (z86)", trail, new Vector3(24f, cliffH / 2, 86f), new Vector3(8, cliffH, 2.5f), wood);
+        combatGate2.openOffset = combatGate3.openOffset = new Vector3(0, -cliffH - 0.5f, 0);
+
+        // Wasp arena past the summit gate (z 130-180), then a boss gate at z 182 and the flag behind it
+        WallWithGaps(trail, 182f, half, cliffH, rock, new[] { (0f, 8f) }, 3f);
+        var bossGate = AddGate("Wasp Gate", trail, new Vector3(0, cliffH / 2, 182f), new Vector3(8, cliffH, 2), wood);
+        bossGate.openOffset = new Vector3(0, -cliffH - 0.5f, 0);
+        foreach (var gg in new[] { summit, combatGate2, combatGate3, bossGate }) DressGate(gg.gameObject, CastleGate);
+
         RebakeNavMesh(AddSurface(trail), LevelMats + "/NavMesh-Level3.asset");
 
         // Start, NPC, torches (one each), lanterns
@@ -465,21 +638,46 @@ public static partial class MorroTools
         goal.gates = new[] { summit };
         goal.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
 
-        // Enemies
-        AddEnemy("Assets/Prefabs/Spider.prefab", new Vector3(-20, 0, 40));
-        AddEnemy("Assets/Prefabs/Spider.prefab", new Vector3(-10, 0, 48));
-        AddEnemy("Assets/Prefabs/Rat.prefab", new Vector3(-8, 0, 76));
-        AddEnemy("Assets/Prefabs/Snake.prefab", new Vector3(14, 0, 64));
-        AddEnemy("Assets/Prefabs/Spider.prefab", new Vector3(-18, 0, 114));
-        AddEnemy("Assets/Prefabs/Rat.prefab", new Vector3(18, 0, 112));
-        AddEnemy("Assets/Prefabs/Snake.prefab", new Vector3(0, 0, 120));
+        // Enemies (zones 2 and 3 hold their gates shut until beaten)
+        var zone2 = new[] { EnemyAt("Assets/Prefabs/Spider.prefab", new Vector3(-20, 0, 40)), EnemyAt("Assets/Prefabs/Spider.prefab", new Vector3(-10, 0, 48)),
+                            EnemyAt("Assets/Prefabs/Rat.prefab", new Vector3(-26, 0, 50)) };
+        var zone3 = new[] { EnemyAt("Assets/Prefabs/Rat.prefab", new Vector3(-8, 0, 76)), EnemyAt("Assets/Prefabs/Snake.prefab", new Vector3(14, 0, 64)),
+                            EnemyAt("Assets/Prefabs/Spider.prefab", new Vector3(20, 0, 80)) };
+        EnemyAt("Assets/Prefabs/Spider.prefab", new Vector3(-18, 0, 114));
+        EnemyAt("Assets/Prefabs/Rat.prefab", new Vector3(18, 0, 112));
+        EnemyAt("Assets/Prefabs/Snake.prefab", new Vector3(0, 0, 120));
+        var g2 = new GameObject("Combat Gate Opener (z56)").AddComponent<ArenaGate>(); g2.enemies = zone2; g2.gates = new[] { combatGate2 };
+        var g3 = new GameObject("Combat Gate Opener (z86)").AddComponent<ArenaGate>(); g3.enemies = zone3; g3.gates = new[] { combatGate3 };
+
+        // The Giant Wasp
+        var wasp = AddWaspBoss(new Vector3(0, 0, 160f));
+        var gw = new GameObject("Wasp Gate Opener").AddComponent<ArenaGate>();
+        gw.enemies = new[] { wasp }; gw.gates = new[] { bossGate };
+        gw.message = "The Giant Wasp is beaten. The road to the castle is open!";
+        // The puzzle: light the 3 altars with a torch and a great fireball kills the wasp
+        var altarsRoot = new GameObject("Altars");
+        var altars = new[] { new Vector3(-22, 0, 146), new Vector3(22, 0, 146), new Vector3(0, 0, 174) }
+            .Select((a, i) => AddAltar(altarsRoot, a, "Altar " + (i + 1))).ToArray();
+        var fire = new GameObject("Altar Fireball").AddComponent<AltarFireball>();
+        fire.altars = altars; fire.target = wasp;
+        var waspWake = new GameObject("Summit (wakes the wasp)");
+        waspWake.transform.position = new Vector3(0, 0, 133f);
+        var wwc = waspWake.AddComponent<BoxCollider>(); wwc.isTrigger = true; wwc.center = new Vector3(0, 2, 0); wwc.size = new Vector3(12, 4, 3);
+        var wz = waspWake.AddComponent<ZoneTrigger>();
+        wz.wakeBosses = new[] { wasp.GetComponent<BossSleep>() };
+        wz.message = "Light the three altars with a torch!";
+        var arenaLights = new GameObject("Arena Braziers");
+        foreach (var t in new[] { new Vector3(-24, 0, 138), new Vector3(24, 0, 138), new Vector3(-24, 0, 176), new Vector3(24, 0, 176) })
+            Flame(arenaLights.transform, 2.5f, 0.5f, 22f, 5f).transform.position = t + Vector3.up * 2.5f;
 
         // Checkpoints, hearts, finish, safety net
         AddCheckpointAt("Checkpoint1", new Vector3(24, 0, 30f), 5f);
         AddCheckpointAt("Checkpoint2", new Vector3(-24, 0, 60f), 5f);
         AddCheckpointAt("Checkpoint3", new Vector3(24, 0, 88f), 5f);
         AddHeart(new Vector3(-30, 0.8f, 40)); AddHeart(new Vector3(26, 4.8f, 70)); AddHeart(new Vector3(0, 0.8f, 108));
-        AddFinish(new Vector3(0, 0, 136f));
+        AddCheckpointAt("Checkpoint4 (wasp arena)", new Vector3(0, 0, 133f), 5f);
+        AddHeart(new Vector3(-26, 0.8f, 150)); AddHeart(new Vector3(26, 0.8f, 150)); AddHeart(new Vector3(0, 0.8f, 176));
+        AddFinish(new Vector3(0, 0, 189f));
         if (!Find(scene, "KillZone (safety net)")) AddKillZone(new Vector3(0, -10f, 70f), new Vector3(300, 2, 400));
         if (!Object.FindAnyObjectByType<global::PauseMenu>(FindObjectsInactive.Include)) AddPauseMenu(scene);
         EnsureJoinPrompt(scene, join);
@@ -492,8 +690,12 @@ public static partial class MorroTools
         for (float z = zMin + 4; z < zMax - 4; z += 5f)
             foreach (int s in new[] { -1, 1 })
             {
-                if (z > 88 && z < 104 && s < 0) continue;   // keep the wall-walk cliff clear
-                Spawn(props, Pick(rng, rng.Next(3) == 0 ? rocks : pines), new Vector3(s * Rand(rng, half - 4f, half - 1.5f), 0, z), Rand(rng, 4f, 11f), rng);
+                if (z > 76 && z < 110 && s < 0) continue;                 // keep the whole wall-walk approach and cliff clear
+                if (Mathf.Abs(z - 26) < 6 || Mathf.Abs(z - 56) < 6 || Mathf.Abs(z - 86) < 6 || Mathf.Abs(z - 128) < 6 || Mathf.Abs(z - 182) < 6) continue;   // gateways
+                bool isRock = rng.Next(3) == 0;
+                var prop = Spawn(props, Pick(rng, isRock ? rocks : pines), new Vector3(s * Rand(rng, half - 4f, half - 1.5f), 0, z),
+                                 isRock ? Rand(rng, 1.5f, 3.5f) : Rand(rng, 5f, 11f), rng);
+                AddPropCollider(prop, isRock);                              // testers walked through them
             }
 
         // Fog: you see about 12-15 m; the torches and lit lanterns are the light
@@ -503,12 +705,13 @@ public static partial class MorroTools
         if (nightSky) RenderSettings.skybox = nightSky;     // fog doesn't cover the sky, so make the sky dark too
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
-        RenderSettings.fogDensity = 0.075f;
+        RenderSettings.fogDensity = 0.05f;
         RenderSettings.fogColor = new Color32(28, 31, 38, 255);
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color32(34, 38, 48, 255);
+        RenderSettings.ambientLight = new Color32(52, 57, 70, 255);
 
-        Save(scene, Level3Path, "Level 3: mountain trail, fog, 2 torches, 5 lanterns and the summit gate.");
+        ToonPass(scene);
+        Save(scene, Level3Path, "Level 3: mountain trail, fog, 2 torches, 5 lanterns, 2 combat gates, the summit gate and the Giant Wasp arena.");
     }
 
     // =====================================================================
@@ -519,6 +722,7 @@ public static partial class MorroTools
     public static void BuildCastle()
     {
         if (!ConfirmNew(Level4Path)) return;
+        EnsureResourcesFont();
         var scene = NewLevelScene(out var join, "Sky_Dusk.mat");
         if (scene == default) return;
 
@@ -550,53 +754,90 @@ public static partial class MorroTools
         foreach (var b in new[] { new Vector3(-half + 0.1f, 8, -14), new Vector3(-half + 0.1f, 8, 14), new Vector3(half - 0.1f, 8, -14), new Vector3(half - 0.1f, 8, 14), new Vector3(-12, 8, half - 0.1f), new Vector3(12, 8, half - 0.1f) })
         {
             var banner = SpawnFixed(props, BannerModel, b, 7f);
-            if (banner) banner.transform.rotation = Quaternion.LookRotation(new Vector3(-b.x, 0, -b.z).normalized);
+            if (banner) banner.transform.rotation = Quaternion.LookRotation(new Vector3(-b.x, 0, -b.z).normalized) * banner.transform.rotation;   // keep the model's own import rotation
         }
 
         // The boss
         var boss = AddBoss(Vector3.zero);
 
-        // Beam across the arena with the axe hanging from 3 ropes, right over the snake's head
-        Box("Axe Beam", level, new Vector3(0, wallH + 1f, 0), new Vector3(half * 2 + 4, 1.2f, 1.2f), wood).transform.SetParent(props.transform, true);
+        // The axe: a pendulum hung from a beam straight above the snake, pulled aside to the east and tied there by 3 ropes.
+        // When the last rope is cut it swings down and the BLADE hits the snake's head.
+        const float axeLen = 7f, heldAngle = 75f;
+        float pivotY = boss.headHeight + axeLen + 0.6f;
+        Box("Axe Beam", props, new Vector3(0, pivotY + 0.6f, 0), new Vector3(1.2f, 1.2f, half * 2 + 4), wood);
         var axeDrop = new GameObject("Axe Drop").AddComponent<AxeDrop>();
         axeDrop.boss = boss;
+        axeDrop.heldAngle = heldAngle;
         axeDrop.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
-        var axeRoot = new GameObject("Axe");
-        axeRoot.transform.SetParent(axeDrop.transform);
-        float axeBottom = boss.headHeight + 5f;
-        axeRoot.transform.position = new Vector3(0, axeBottom, 0);   // pivot at the blade's bottom edge: AxeDrop drops this point onto the head
+        var pivot = new GameObject("Axe Pivot").transform;
+        pivot.SetParent(axeDrop.transform);
+        pivot.position = new Vector3(0, pivotY, 0);
+        axeDrop.pivot = pivot;
         var axeAsset = AssetDatabase.LoadAssetAtPath<GameObject>(AxeModel);
-        float axeTop = axeBottom + 7f;
         if (axeAsset)
         {
             var axe = (GameObject)PrefabUtility.InstantiatePrefab(axeAsset);
-            axe.transform.SetParent(axeRoot.transform);
-            StandUpLongest(axe);            // turn the model so its longest side is vertical
-            FitHeight(axe, 7f);
+            axe.transform.SetParent(pivot);
+            StandUpLongest(axe);
+            FitHeight(axe, axeLen);
+            if (HeadIsAtTop(axe)) axe.transform.rotation = Quaternion.Euler(180, 0, 0) * axe.transform.rotation;   // blade down
             var b = RenderBounds(axe);
-            axe.transform.position += new Vector3(-b.center.x, axeBottom - b.min.y, -b.center.z);
-            axeTop = RenderBounds(axe).max.y;
+            axe.transform.position += new Vector3(-b.center.x, pivotY - b.max.y, -b.center.z);              // handle end at the pivot
         }
-        axeDrop.axe = axeRoot.transform;
+        // Ropes from the raised blade to the top of the east wall
+        pivot.localRotation = Quaternion.Euler(0, 0, heldAngle);
+        Vector3 blade = pivot.TransformPoint(new Vector3(0, -axeLen + 0.8f, 0));
+        // (left raised, as it will be at Play; AxeDrop sets the same angle when the level starts)
         var ropes = new List<GameObject>();
-        float beamY = wallH + 0.4f;
-        foreach (float x in new[] { -1.2f, 0f, 1.2f })
+        foreach (float z in new[] { -1.5f, 0f, 1.5f })
         {
-            var r = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            var r = RopeBetween(blade + new Vector3(0, 0, z * 0.3f), new Vector3(half - 0.5f, wallH, z * 4f), rope);
             r.name = "Rope " + (ropes.Count + 1);
-            Object.DestroyImmediate(r.GetComponent<Collider>());
-            r.transform.SetParent(axeRoot.transform);   // ropes slip down with the axe
-            float len = beamY - axeTop;
-            r.transform.position = new Vector3(x, axeTop + len / 2f, 0);
-            r.transform.localScale = new Vector3(0.15f, len / 2f, 0.15f);    // a cylinder is 2 units tall
-            r.GetComponent<Renderer>().sharedMaterial = rope;
+            r.transform.SetParent(axeDrop.transform, true);
             ropes.Add(r);
         }
         axeDrop.ropes = ropes.ToArray();
 
-        // Levers on three walls, numbered to match the ropes
-        Vector3[] leverSpots = { new(-half + 1.5f, 0, 0), new(0, 0, half - 1.5f), new(half - 1.5f, 0, 0) };
+        // Snakes join the fight once the first rope is cut
+        var summons = boss.gameObject.AddComponent<EnemySpawner>();
+        summons.prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Snake.prefab");
+        summons.interval = 14f; summons.maxAlive = 2; summons.spawnRadius = 14f; summons.activateRadius = 0f; summons.startEnabled = false;
+        axeDrop.bossSummons = summons;
+
+        // Levers on three walls, numbered to match the ropes. Lever 2 (north) sits in a gated alcove:
+        // a stone plate opens it while a frog stands on it (one player: the plate latches open).
+        // Levers 1 (west) and 3 (east) sit on ledges 7 m up the walls: climb crates (1 high, then 2 high) to reach them.
+        const float ledgeTop = 7f, crate = 2.4f;
+        var climb = new GameObject("Lever Climbs");
+        foreach (int sx in new[] { -1, 1 })
+        {
+            float wallX = sx * (half - 2.5f);
+            Box("Lever Ledge", climb, new Vector3(wallX, ledgeTop - 0.5f, -1.5f), new Vector3(5f, 1f, 10f), stone);
+            AddCrateStack(climb, new Vector3(sx * (half - 3.5f), 0, -14f), 1, crate);
+            AddCrateStack(climb, new Vector3(sx * (half - 3.5f), 0, -10f), 2, crate);
+        }
+        Vector3[] leverSpots = { new(-half + 2.5f, ledgeTop, 0), new(0, 0, half - 1.5f), new(half - 2.5f, ledgeTop, 0) };
         for (int i = 0; i < 3; i++) AddBossLever(leverSpots[i], axeDrop, i, wood);
+        // Lever 2's alcove: walls too tall to jump, a roof, and see-through bars as its gate
+        foreach (float x in new[] { -4.5f, 4.5f }) Box("Alcove Wall", level, new Vector3(x, 6f, half - 3.5f), new Vector3(1, 12, 7), stone);
+        Box("Alcove Roof", level, new Vector3(0, 12.5f, half - 3.5f), new Vector3(10, 1, 7), stone);
+        var alcoveGate = AddGate("Alcove Gate", level, new Vector3(0, 6f, half - 7f), new Vector3(8, 12, 1), wood);
+        DressGate(alcoveGate.gameObject, DungeonBars);
+        var plateMat = LMat("Plate", new Color32(170, 165, 150, 255));
+        AddPlate(new Vector3(-16f, 0f, 14f), plateMat, alcoveGate);
+        var plate = Object.FindObjectsByType<PressurePlate>(FindObjectsSortMode.None).First(p => p.gates.Contains(alcoveGate));
+        plate.latchWhenSolo = true;
+
+        // Real castle wall models over the grey wall blocks
+        foreach (var w in level.GetComponentsInChildren<Transform>().Where(t => t.parent == level.transform &&
+                     (t.name.StartsWith("Wall") || t.name.StartsWith("Hall W") || t.name.StartsWith("Hall E") || t.name.StartsWith("Hall B") || t.name.StartsWith("Alcove Wall"))).Select(t => t.gameObject).ToList())
+            DressWall(w, CastleWall);
+
+        // The snake stays still until a frog walks through the arena doorway
+        var wake = new GameObject("Boss Wake Zone");
+        wake.transform.position = new Vector3(0, 2f, -half + 2f);
+        wake.AddComponent<BoxCollider>().size = new Vector3(10, 4, 4);
+        wake.AddComponent<BossWakeZone>().boss = boss;
 
         // Spawn in the hall, NPC by the archway, checkpoint at the arena entrance, hearts in the corners
         Place(join.spawnPoints[0], new Vector3(-2f, 1f, -half - 22f));
@@ -605,16 +846,289 @@ public static partial class MorroTools
         AddNpc(new Vector3(4f, 0f, -half - 10f), 200f, CastleLines);
         AddCheckpointAt("Checkpoint (arena door)", new Vector3(0, 0, -half - 4f), 6f);
         AddHeart(new Vector3(-half + 4, 0.8f, -half + 4)); AddHeart(new Vector3(half - 4, 0.8f, half - 4));
+        AddHeart(new Vector3(-half + 4, 0.8f, half - 4)); AddHeart(new Vector3(half - 4, 0.8f, -half + 4));
         AddKillZone(new Vector3(0, -10f, -10f), new Vector3(200, 2, 200));
         EnsureJoinPrompt(scene, join);
 
         SetDaylight(scene, new Color32(200, 190, 220, 255), 0.9f, new Color32(80, 78, 96, 255), 0.01f);
-        SaveNew(scene, Level4Path, 5, "Built Level 4 (castle boss).\n\nCheck the axe: if it hangs blade-up, rotate the model under Axe Drop/Axe by 180 on X.");
+        ToonPass(scene);
+        SaveNew(scene, Level4Path, 5, "Built Level 4 (castle boss: plate-gated lever, snake adds, swinging axe).\n\nCheck the axe in the Scene view: the blade should be at the bottom. If not, rotate the model under Axe Drop/Axe Pivot by 180 on X.");
     }
 
     // =====================================================================
     // Building blocks
     // =====================================================================
+
+    // Runtime UI (screen messages) loads the art-bible font from Resources; copy it there once.
+    static void EnsureResourcesFont()
+    {
+        const string dest = "Assets/Resources/Kenney Future SDF.asset";
+        if (File.Exists(dest) || !File.Exists(Font)) return;
+        Directory.CreateDirectory("Assets/Resources");
+        AssetDatabase.CopyAsset(Font, dest);
+    }
+
+    // Toon materials for everything in the scene, done by every builder so new levels are always toon.
+    // Silent (no dialog); skips if the Unity Toon Shader isn't installed.
+    static void ToonPass(Scene scene)
+    {
+        var toon = ToonShaderOrNull();
+        if (!toon) { Debug.LogWarning("[Morro] Toon shader not found; level left with URP Lit materials."); return; }
+        int n = ToonRenderers(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Renderer>(true)), toon);
+        Debug.Log($"[Morro] Toon pass: {n} material slots converted in {scene.name}");
+    }
+
+    const string DungeonBars = "Assets/Dungeon/Free Modular Low Poly Dungeon/bars.001.prefab";
+    const string CastleGate  = "Assets/Castle_Pack/Models/FBX format/gate.fbx";
+    const string CastleWall  = "Assets/Castle_Pack/Models/FBX format/wall.fbx";
+    const string Crate       = "Assets/Dungeon/Free Modular Low Poly Dungeon/wooden box.prefab";
+    const string Pillar      = "Assets/Dungeon/Free Modular Low Poly Dungeon/pillar.prefab";
+
+    static Lever MakeLever(Vector3 pos, string name)
+    {
+        var root = new GameObject(name);
+        root.transform.position = pos;
+        var col = root.AddComponent<BoxCollider>();
+        col.isTrigger = true; col.center = new Vector3(0, 1f, 0); col.size = new Vector3(3f, 2f, 3f);
+        var lever = root.AddComponent<Lever>();
+        lever.handle = LeverModel(root);
+        lever.gates = new Gate[0];
+        return lever;
+    }
+
+    // Puts a model inside a box (world space) without breaking it:
+    //  - the model keeps its own import rotation (Blender exports carry one; overwriting it laid models on
+    //    their side, which is what scrambled the castle walls and the alcove gate)
+    //  - it is stretched by an unrotated holder, so "wider" really means wider in the world, whatever
+    //    way the model itself is turned
+    //  - alignLongSide turns it 90 degrees (on top of its own rotation) when its long side runs the other way
+    static GameObject FitModelToBox(string modelPath, Bounds target, bool alignLongSide, string name)
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+        if (!asset) return null;
+        var m = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+        foreach (var c in m.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+        var holder = new GameObject(name);
+        m.transform.SetParent(holder.transform, true);
+        var b = RenderBounds(m);
+        if (alignLongSide && (target.size.x >= target.size.z) != (b.size.x >= b.size.z))
+        {
+            m.transform.rotation = Quaternion.Euler(0, 90, 0) * m.transform.rotation;
+            b = RenderBounds(m);
+        }
+        m.transform.position -= b.center;                                  // model centred on the holder
+        holder.transform.localScale = new Vector3(target.size.x / Mathf.Max(0.01f, b.size.x),
+                                                  target.size.y / Mathf.Max(0.01f, b.size.y),
+                                                  target.size.z / Mathf.Max(0.01f, b.size.z));
+        holder.transform.position = target.center;
+        return holder;
+    }
+
+    // A real model in place of a gate's grey block: stretched to the block, the block's own renderer switched off
+    // (its collider stays, so it still blocks). The castle alcove and the den use bars, so you can see through.
+    static void DressGate(GameObject gate, string modelPath)
+    {
+        var box = gate ? gate.GetComponent<Renderer>() : null;
+        if (!gate) return;
+        Bounds target = box ? box.bounds : RenderBounds(gate);
+        var m = FitModelToBox(modelPath, target, true, gate.name + " (model)");
+        if (!m) return;
+        m.transform.SetParent(gate.transform, true);
+        if (box) box.enabled = false;
+    }
+
+    // Real wall models (Castle Pack) tiled along a grey wall block; the block keeps its collider, loses its renderer.
+    static void DressWall(GameObject wall, string modelPath)
+    {
+        var box = wall ? wall.GetComponent<Renderer>() : null;
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+        if (!asset || !box) return;
+        Bounds t = box.bounds;
+        bool alongX = t.size.x >= t.size.z;
+        float length = alongX ? t.size.x : t.size.z;
+        // piece length: about as long as the wall is tall, so the models aren't stretched thin or fat
+        int count = Mathf.Max(1, Mathf.RoundToInt(length / Mathf.Max(1f, t.size.y)));
+        float seg = length / count;
+        var holder = new GameObject(wall.name + " (models)");
+        holder.transform.SetParent(wall.transform.parent, true);
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 centre = alongX ? new Vector3(t.min.x + seg * (i + 0.5f), t.center.y, t.center.z)
+                                    : new Vector3(t.center.x, t.center.y, t.min.z + seg * (i + 0.5f));
+            Vector3 size = alongX ? new Vector3(seg, t.size.y, t.size.z) : new Vector3(t.size.x, t.size.y, seg);
+            var piece = FitModelToBox(modelPath, new Bounds(centre, size), true, "Wall piece");
+            if (piece) piece.transform.SetParent(holder.transform, true);
+        }
+        box.enabled = false;
+    }
+
+    // A tiled texture material (for walls and floors that are still plain blocks)
+    static Material TexMat(string name, string texPath, Vector2 tiling, Color tint)
+    {
+        var m = LMat(name, tint);
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+        if (tex) { m.SetTexture("_BaseMap", tex); m.SetTextureScale("_BaseMap", tiling); }
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    static GameObject EnemyAtGO(string prefabPath, Vector3 pos)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (!prefab) { Debug.LogWarning("[Morro] Missing " + prefabPath); return null; }
+        var e = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        e.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, 180, 0));
+        return e;
+    }
+
+    static Health EnemyAt(string prefabPath, Vector3 pos)
+    {
+        var e = EnemyAtGO(prefabPath, pos);
+        return e ? e.GetComponentInChildren<Health>() : null;
+    }
+
+    // Trees: a trunk capsule (you can walk under the leaves). Rocks: their real shape.
+    static void AddPropCollider(GameObject prop, bool isRock)
+    {
+        if (!prop) return;
+        if (isRock) { AddMeshColliders(prop); return; }
+        var b = RenderBounds(prop);
+        var c = prop.AddComponent<CapsuleCollider>();
+        float s = prop.transform.lossyScale.y;
+        c.radius = 0.45f / Mathf.Max(0.001f, prop.transform.lossyScale.x);
+        c.height = b.size.y / Mathf.Max(0.001f, s);
+        c.center = prop.transform.InverseTransformPoint(new Vector3(prop.transform.position.x, b.center.y, prop.transform.position.z));
+    }
+
+    static GameObject RopeBetween(Vector3 a, Vector3 b, Material m)
+    {
+        var r = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        Object.DestroyImmediate(r.GetComponent<Collider>());
+        r.transform.position = (a + b) / 2f;
+        r.transform.rotation = Quaternion.FromToRotation(Vector3.up, b - a);
+        r.transform.localScale = new Vector3(0.15f, Vector3.Distance(a, b) / 2f, 0.15f);    // a cylinder is 2 units tall
+        r.GetComponent<Renderer>().sharedMaterial = m;
+        return r;
+    }
+
+    // Is the axe's wide part (the head) in the top third of the model? Compares mesh width near the top and bottom.
+    static bool HeadIsAtTop(GameObject axe)
+    {
+        var b = RenderBounds(axe);
+        float top = 0f, bottom = 0f;
+        foreach (var mf in axe.GetComponentsInChildren<MeshFilter>())
+        {
+            if (!mf.sharedMesh) continue;
+            foreach (var v in mf.sharedMesh.vertices)
+            {
+                Vector3 w = mf.transform.TransformPoint(v);
+                float k = (w.y - b.min.y) / Mathf.Max(0.001f, b.size.y);
+                float width = Mathf.Abs(w.x - b.center.x) + Mathf.Abs(w.z - b.center.z);
+                if (k > 0.66f) top = Mathf.Max(top, width);
+                else if (k < 0.33f) bottom = Mathf.Max(bottom, width);
+            }
+        }
+        return top > bottom;
+    }
+
+    // ---------- bosses (saved as prefabs so their summons and toon materials are set up once) ----------
+
+    const string SpiderQueenPrefab = "Assets/Prefabs/SpiderQueen.prefab";
+    const string WaspBossPrefab = "Assets/Prefabs/GiantWasp.prefab";
+
+    static EnemyStats StatsAsset(string name, string copyFrom, System.Action<EnemyStats> set)
+    {
+        string path = $"Assets/Enemies/Enemy Stats/{name}.asset";
+        var st = AssetDatabase.LoadAssetAtPath<EnemyStats>(path);
+        if (!st)
+        {
+            var src = AssetDatabase.LoadAssetAtPath<EnemyStats>(copyFrom);
+            st = src ? Object.Instantiate(src) : ScriptableObject.CreateInstance<EnemyStats>();
+            AssetDatabase.CreateAsset(st, path);
+        }
+        set(st);
+        EditorUtility.SetDirty(st);
+        return st;
+    }
+
+    // Spider Queen: the normal spider at 3.5x size, slower, much more health, dark purple, calls spiders every 10 s.
+    static Health AddSpiderQueen(Vector3 pos)
+    {
+        var stats = StatsAsset("SpiderQueen", "Assets/Enemies/Enemy Stats/Spider.asset", st =>
+        {
+            st.maxHealth = 120; st.damage = 3; st.moveSpeed = 6f; st.detectRange = 40f; st.attackRange = 7f;
+            st.attackCooldown = 1.4f; st.knockback = 4f; st.returnToSpawn = false; st.idleToPatrolDelay = 0f;
+        });
+        var spider = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Spider.prefab");
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(spider);
+        PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
+        go.name = "Spider Queen";
+        go.transform.localScale = Vector3.one * 3.5f;
+        go.GetComponentInChildren<EnemyBrain>().stats = stats;
+        foreach (var hb in go.GetComponentsInChildren<HealthBar>(true)) hb.gameObject.SetActive(false);   // the boss bar replaces the small one
+        var purple = new Color(0.32f, 0.12f, 0.38f);
+        foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+            if (!(r is ParticleSystemRenderer) && !r.GetComponentInParent<Canvas>())
+                r.sharedMaterials = r.sharedMaterials.Select(src => Tinted(src, c => Grey(c).r > 0.75f ? new Color(0.9f, 0.1f, 0.1f) : Color.Lerp(c, purple, 0.7f), "Queen")).ToArray();
+        var kb = go.GetComponentInChildren<Knockback>(); if (kb) kb.resistance = 6f;
+        var host = go.GetComponentInChildren<Health>().gameObject;      // boss parts go next to her Health and brain
+        var bar = host.AddComponent<BossHealthBar>(); bar.bossName = "Spider Queen"; bar.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
+        var brood = host.AddComponent<BossBrood>();                     // waves of 3 spiders; each death stuns her, a cleared wave costs her 30%
+        brood.minion = spider;
+        var sleep = host.AddComponent<BossSleep>();                     // still until a frog enters the den
+        sleep.keepOffUntilAwake = new Behaviour[] { host.GetComponent<EnemyBrain>(), brood };
+        PrefabUtility.SaveAsPrefabAssetAndConnect(go, SpiderQueenPrefab, InteractionMode.AutomatedAction);
+        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, 90, 0));
+        return host.GetComponent<Health>();     // (no toon: the cave keeps its original look)
+    }
+
+    // Giant Wasp: a hovering wasp model with 150 health, a sting, and a telegraphed leap (LeapAttack).
+    static Health AddWaspBoss(Vector3 pos)
+    {
+        var stats = StatsAsset("GiantWasp", "Assets/Enemies/Enemy Stats/Rat.asset", st =>
+        {
+            st.maxHealth = 150; st.damage = 2; st.moveSpeed = 5.5f; st.detectRange = 45f; st.attackRange = 4.5f;
+            st.attackCooldown = 2f; st.knockback = 4f; st.attackWindup = 0.4f; st.attackDuration = 0.9f;
+            st.hissDuration = 0f; st.returnToSpawn = false; st.idleToPatrolDelay = 0f;
+        });
+        var go = new GameObject("Giant Wasp");
+        var col = go.AddComponent<CapsuleCollider>(); col.center = new Vector3(0, 2.2f, 0); col.height = 4f; col.radius = 1.6f;
+        var agent = go.AddComponent<NavMeshAgent>(); agent.radius = 1.4f; agent.height = 4f; agent.angularSpeed = 360f;
+        var health = go.AddComponent<Health>(); health.maxHealth = stats.maxHealth; health.invulnerableTime = 0.15f;
+        go.AddComponent<Knockback>().resistance = 6f;
+        var death = go.AddComponent<EnemyDeath>();
+        death.shrinkOnDeath = true;
+        death.dropPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(HeartPrefab);
+        var brain = go.AddComponent<EnemyBrain>(); brain.stats = stats;
+        var model = new GameObject("Model").transform;
+        model.SetParent(go.transform, false);
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Enemies/FBX/Wasp.fbx");
+        if (asset)
+        {
+            var m = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+            m.transform.SetParent(model, false);
+            FitHeight(m, 3.5f);
+        }
+        model.localPosition = new Vector3(0, 1.2f, 0);                    // hovering
+        model.gameObject.AddComponent<HoverBob>();
+        var leap = go.AddComponent<LeapAttack>(); leap.model = model;
+        leap.cooldown = 10f; leap.damage = 4; leap.windup = 1.4f;          // easier after playtest: the altars are the real way to win
+        var bar = go.AddComponent<BossHealthBar>(); bar.bossName = "Giant Wasp"; bar.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Font);
+        var sleep = go.AddComponent<BossSleep>();                          // still until a frog walks through the summit gate
+        sleep.keepOffUntilAwake = new Behaviour[] { brain, leap };
+        PrefabUtility.SaveAsPrefabAssetAndConnect(go, WaspBossPrefab, InteractionMode.AutomatedAction);
+        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0, 180, 0));
+        ToonPrefab(WaspBossPrefab);
+        return health;
+    }
+
+    static void ToonPrefab(string path)
+    {
+        var toon = ToonShaderOrNull();
+        if (!toon || !File.Exists(path)) return;
+        using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
+            ToonRenderers(scope.prefabContentsRoot.GetComponentsInChildren<Renderer>(true), toon);
+    }
 
     static Material LMat(string name, Color color)
     {
@@ -857,7 +1371,7 @@ public static partial class MorroTools
     static void AddWallWalk(GameObject wall)
     {
         var surface = wall.AddComponent<WallWalkSurface>();
-        surface.BuildSpots(GlowMat("WallWalkSpot", surface.spotColor, 0.8f));
+        surface.BuildSpots(GlowMat("WallWalkSpot", surface.spotColor, 3f));
         surface.spots.transform.SetParent(null, true);     // outside the level root, so the NavMesh bake ignores them
         EditorUtility.SetDirty(surface);
     }
@@ -914,8 +1428,37 @@ public static partial class MorroTools
             top = RenderBounds(m).max.y - pos.y;
         }
         var torch = root.AddComponent<TorchItem>();
-        torch.flame = Flame(root.transform, top, 0.35f, 10f, 3f).transform;
+        torch.flame = Flame(root.transform, top, 0.4f, 22f, 6f).transform;     // big warm circle of light (testers couldn't see)
         torch.flameLight = torch.flame.GetComponentInChildren<Light>();
+    }
+
+    // A stone altar (Dungeon pack pillar) that a torch sets on fire: used for the Giant Wasp puzzle
+    static Ignitable AddAltar(GameObject parent, Vector3 pos, string name)
+    {
+        var root = new GameObject(name);
+        root.transform.SetParent(parent.transform);
+        root.transform.position = pos;
+        float top = 1.6f;
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(Pillar);
+        if (asset)
+        {
+            var m = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+            m.transform.SetParent(root.transform, false);
+            FitHeight(m, 1.6f);
+            CenterXZ(m, pos);
+            AddMeshColliders(m);
+        }
+        else Box("Altar Block", root, pos + Vector3.up * 0.8f, new Vector3(1.4f, 1.6f, 1.4f), LMat("MountainStone", new Color32(120, 118, 112, 255)));
+        var lit = Flame(root.transform, top + 0.3f, 0.7f, 18f, 5f);
+        var ign = root.AddComponent<Ignitable>();
+        ign.litVisual = lit;
+        ign.igniteRadius = 3f;
+        var hint = new GameObject("Unlit glow").AddComponent<Light>();
+        hint.transform.SetParent(root.transform, false);
+        hint.transform.localPosition = new Vector3(0, top + 0.5f, 0);
+        hint.type = LightType.Point; hint.range = 6f; hint.intensity = 1.5f; hint.color = new Color32(255, 110, 80, 255);
+        UnityEditor.Events.UnityEventTools.AddBoolPersistentListener(ign.onLit, hint.gameObject.SetActive, false);
+        return ign;
     }
 
     static Ignitable AddLantern(GameObject parent, Vector3 pos, string name)
@@ -939,7 +1482,7 @@ public static partial class MorroTools
             m.transform.position += Vector3.up * 2.2f;
             top = 2.6f;
         }
-        var lit = Flame(root.transform, top, 0.3f, 16f, 4f);
+        var lit = Flame(root.transform, top, 0.3f, 22f, 5f);
         var ign = root.AddComponent<Ignitable>();
         ign.litVisual = lit;
         ign.igniteRadius = 3f;
@@ -1042,6 +1585,24 @@ public static partial class MorroTools
         boss.headHeight = height * 0.75f;
         boss.hissSound = AssetDatabase.LoadAssetAtPath<AudioClip>(HissClip);
         return boss;
+    }
+
+    // Dungeon-pack wooden crates stacked `count` high, each `size` metres, with solid colliders (climbing steps)
+    static void AddCrateStack(GameObject parent, Vector3 basePos, int count, float size)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 centre = basePos + Vector3.up * (size * (i + 0.5f));
+            var c = FitModelToBox(Crate, new Bounds(centre, Vector3.one * size), false, "Crate");
+            if (!c) { Box("Crate", parent, centre, Vector3.one * size, LMat("CastleWood", new Color32(100, 70, 45, 255))); continue; }
+            c.transform.SetParent(parent.transform, true);
+            var box = c.AddComponent<BoxCollider>();          // on the unrotated holder: an exact cube
+            box.center = Vector3.zero;
+            box.size = Vector3.one * size;
+            // the holder is scaled, so give the collider the size in the holder's own units
+            var ls = c.transform.lossyScale;
+            box.size = new Vector3(size / ls.x, size / ls.y, size / ls.z);
+        }
     }
 
     static void AddBossLever(Vector3 pos, AxeDrop axeDrop, int index, Material wood)

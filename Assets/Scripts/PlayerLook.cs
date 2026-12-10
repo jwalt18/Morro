@@ -29,6 +29,10 @@ public class PlayerLook : MonoBehaviour
     public float radius = 0.3f;              // camera "thickness" for wall checks
     public LayerMask obstacles = ~0;         // untick the Player layer here
 
+    [Header("Near walls")]
+    public float wallRise = 35f;             // squeezed against a wall: tilt up to this many extra degrees, so you see over the frog
+    float rise;
+
     [Header("Control scheme name for mouse + keyboard")]
     public string mouseScheme = "Keyboard&Mouse";
 
@@ -53,6 +57,14 @@ public class PlayerLook : MonoBehaviour
     void Start()
     {
         if (UsingMouse()) SetCursorLocked(true);
+        // A level can ask for a different view (the maze: further back and higher)
+        if (LevelCamera.Active)
+        {
+            distance = LevelCamera.Active.distance;
+            minPitch = LevelCamera.Active.minPitch;
+            maxPitch = LevelCamera.Active.maxPitch;
+            pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        }
     }
 
     bool UsingMouse() => playerInput.currentControlScheme == mouseScheme;
@@ -82,7 +94,7 @@ public class PlayerLook : MonoBehaviour
         yaw   += turn.x;
         pitch += invertY ? turn.y : -turn.y;
         pitch  = Mathf.Clamp(pitch, minPitch, maxPitch);
-        cameraPivot.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        cameraPivot.rotation = Quaternion.Euler(Mathf.Min(pitch + rise, 85f), yaw, 0f);
 
         // 3. Clipping, in two casts. A cast that STARTS inside a wall can't see that wall, and when the frog
         //    presses against a wall (or walks on one) the pivot itself can end up inside it. So:
@@ -102,5 +114,9 @@ public class PlayerLook : MonoBehaviour
                                out RaycastHit hit, distance, obstacles, QueryTriggerInteraction.Ignore))
             d = hit.distance;
         cam.position = origin - cameraPivot.forward * d;
+
+        // 4. Pushed in by a wall? Tilt up a little each frame instead of staring at the back of the frog's head.
+        float squeeze = 1f - d / distance;               // 0 = free, 1 = camera on top of the frog
+        rise = Mathf.MoveTowards(rise, squeeze > 0.3f ? wallRise * squeeze : 0f, 90f * Time.deltaTime);
     }
 }

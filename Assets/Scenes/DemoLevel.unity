@@ -170,6 +170,7 @@ MonoBehaviour:
   plateVisual: {fileID: 1065871566}
   pressDepth: 0.05
   sfx: {fileID: 0}
+  latchWhenSolo: 0
 --- !u!65 &23857938
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1024,6 +1025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lever
   gates:
   - {fileID: 1923947318}
+  soloGates: []
   handle: {fileID: 1127794501}
   onAngle: -45
   offAngle: 45
@@ -2920,8 +2922,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Click any key or button to join
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a336ef402e70b6e4eb60fdcfd25874e0, type: 2}
+  m_sharedMaterial: {fileID: -7079189026917706386, guid: a336ef402e70b6e4eb60fdcfd25874e0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3391,7 +3393,7 @@ MonoBehaviour:
   - {fileID: 1964236492}
   - {fileID: 418143927}
   lobbyCamera: {fileID: 263235185}
-  checkpointSpacing: {x: 1.5, y: 0, z: 0}
+  minHalfAspect: 1
 --- !u!114 &1464874434
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -66,7 +66,9 @@ public class PlayerMovement : MonoBehaviour
         }
         move = Vector3.ClampMagnitude(move, 1f);   // diagonals no faster than straight
         MoveDirection = move;
-        if (attack && attack.IsAttacking) move = Vector3.zero;   // plant feet during the swing
+        // Plant the feet during a swing, but only on the ground: stopping dead in mid-air made jump attacks
+        // look glitchy (the frog hung still, then dropped). In the air the frog keeps 70% of its movement.
+        if (attack && attack.IsAttacking) move = cc.isGrounded ? Vector3.zero : move * 0.7f;
 
         if (cc.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;   // stick to ground
 

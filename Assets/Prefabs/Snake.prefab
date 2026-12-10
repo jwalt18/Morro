@@ -729,6 +729,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Snake
       objectReference: {fileID: 0}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf0a4232af12b2145936bb9575dbf3a1, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f58979db8fb01ce4aa14b338d729afee, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1c2bef3995b15994289fc75bb2aff44c, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3555a0b5b3dd7da4cbc37f08dcd9dc01, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2214dbe7803b79049b9d7b426b6429a8, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d48d723d0ec7b1c4198be57a55e6751c, type: 2}
+    - target: {fileID: 7819634541519678047, guid: 7acc9ef7b7e30cd428439261e397459e, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 416d3aa41cd080547900ffb7581082f3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -355,6 +355,9 @@ MonoBehaviour:
   speed: 10
   gravity: -40
   jumpHeight: 6
+  maxFallSpeed: 30
+  jumpSound: {fileID: 0}
+  jumpVolume: 0.5
   cameraPivot: {fileID: 6668858577412610281}
 --- !u!114 &215635107306721660
 MonoBehaviour:
@@ -440,13 +443,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 636827a3f01be0d4c95fd783fab3e2d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  damage: 4
-  range: 1
-  radius: 3
-  windup: 0.5
-  cooldown: 1.83
-  knockbackDistance: 1.5
-  moveLockTime: 1.14
+  combo:
+  - stateName: PunchLeft
+    damage: 3
+    range: 1
+    radius: 1.5
+    hitTime: 0.25
+    chainTime: 0.5
+    endTime: 0.55
+    knockback: 0.75
+  - stateName: PunchRight
+    damage: 3
+    range: 1
+    radius: 1.5
+    hitTime: 0.25
+    chainTime: 0.5
+    endTime: 0.55
+    knockback: 0.75
+  - stateName: HurricaneKick
+    damage: 6
+    range: 0
+    radius: 2.5
+    hitTime: 0.35
+    chainTime: 0.75
+    endTime: 0.75
+    knockback: 2.5
+  comboResetTime: 0.4
+  comboCooldown: 0.4
+  inputBuffer: 0.4
+  crossFade: 0.05
+  friendlyKnockback: 1
+  friendlyKnockbackScale: 1
+  autoFaceRange: 2.5
   facing: {fileID: 8849754556315602651}
   animator: {fileID: 3184194697831371937}
 --- !u!114 &3284930074278726354
@@ -485,6 +513,7 @@ MonoBehaviour:
   obstacles:
     serializedVersion: 2
     m_Bits: 55
+  wallRise: 35
   mouseScheme: Keyboard&Mouse
 --- !u!114 &8323403704616675216
 MonoBehaviour:
@@ -725,6 +754,7 @@ MonoBehaviour:
   lowColor: {r: 0.78, g: 0.42, b: 0.4, a: 1}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashTime: 0.15
+  fillToEdges: 1
 --- !u!1 &6410401337549994357
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,6 +1175,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3665300333103071091, guid: 0b27c2afa8c2cda4283541f55e8b5af5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 094c29d60006bc043a01b47b79518b48, type: 2}
     - target: {fileID: 3948933247560734027, guid: 0b27c2afa8c2cda4283541f55e8b5af5, type: 3}
       propertyPath: m_Layer
       value: 6

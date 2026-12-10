@@ -22,11 +22,11 @@ public class SnakeBoss : MonoBehaviour
     public float lungeDrop = 1.8f;          // the head dives this far down during the lunge (frogs are small)
     public int strikeDamage = 6;
     public float strikeKnockback = 6f;
-    public float strikeWarning = 0.9f;      // rear-up + hiss time: the frogs' cue to get out
+    public float strikeWarning = 1.2f;      // rear-up + hiss time: the frogs' cue to get out (a red circle shows the reach)
     public float lungeDistance = 3f;
 
     [Header("Spit (far)")]
-    public float spitRange = 40f;
+    public float spitRange = 26f;           // short enough that it can't reach the NPC in the entrance hall
     public int spitDamage = 3;
     public float spitSpeed = 14f;
     public float spitWarning = 0.5f;
@@ -35,11 +35,17 @@ public class SnakeBoss : MonoBehaviour
     public float cooldown = 2f;             // rest between attacks
     public float turnSpeed = 120f;          // degrees per second
 
+    [Header("Waking up")]
+    public bool startAsleep = true;         // does nothing until Wake() (a BossWakeZone at the arena door calls it)
+
     [Header("Sound")]
     public AudioClip hissSound;
     public UnityEvent onDefeated = new UnityEvent();
 
     public bool IsDead { get; private set; }
+    public bool IsAwake { get; private set; }
+
+    GameObject warning;                     // red disc on the floor during the strike warning
 
     AudioSource voice;
     float nextAttack;
@@ -52,14 +58,31 @@ public class SnakeBoss : MonoBehaviour
         if (!animator) animator = GetComponentInChildren<Animator>();
         modelHome = model.localPosition;
         voice = gameObject.AddComponent<AudioSource>();
-        voice.spatialBlend = 0.4f;
-        voice.minDistance = 15f;
-        nextAttack = Time.time + 3f;        // a moment to listen to the NPC and look around
+        voice.spatialBlend = 0f;            // 2D: both frogs hear the hiss clearly (testers said it was too quiet)
+        nextAttack = Time.time + 3f;
+        IsAwake = !startAsleep;
+
+        warning = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        Destroy(warning.GetComponent<Collider>());
+        warning.name = "Strike Warning";
+        warning.transform.SetParent(transform, false);
+        warning.transform.localPosition = Vector3.up * 0.04f;
+        warning.transform.localScale = new Vector3(strikeRange * 2f, 0.01f, strikeRange * 2f);
+        warning.GetComponent<Renderer>().material.color = new Color(0.8f, 0.1f, 0.08f);
+        warning.SetActive(false);
+    }
+
+    public void Wake()
+    {
+        if (IsAwake) return;
+        IsAwake = true;
+        nextAttack = Time.time + 2f;
+        if (hissSound) { voice.PlayOneShot(hissSound); voice.PlayOneShot(hissSound); }
     }
 
     void Update()
     {
-        if (IsDead || busy) return;
+        if (IsDead || busy || !IsAwake) return;
         Transform target = NearestFrog(out float dist);
         if (!target) return;
 
@@ -77,6 +100,7 @@ public class SnakeBoss : MonoBehaviour
 
         // Warning: rear up (rise a little), still tracking the frogs
         Vector3 up = modelHome + Vector3.up * 0.8f;
+        warning.SetActive(true);
         for (float t = 0; t < strikeWarning; t += Time.deltaTime)
         {
             model.localPosition = Vector3.Lerp(modelHome, up, t / strikeWarning);
@@ -91,6 +115,7 @@ public class SnakeBoss : MonoBehaviour
         Vector3 lunge = modelHome + localFwd * lungeDistance + Vector3.down * lungeDrop;
         yield return Move(up, lunge, 0.12f);
         HitCone(fwd);
+        warning.SetActive(false);
         Sfx.Play("impactPunch_heavy", transform.position + fwd * strikeRange * 0.6f, 1f);
         yield return Move(lunge, modelHome, 0.4f);
 
@@ -136,6 +161,7 @@ public class SnakeBoss : MonoBehaviour
         if (IsDead) return;
         IsDead = true;
         StopAllCoroutines();
+        if (warning) warning.SetActive(false);
         Trigger("Die");
         StartCoroutine(Sink());
         onDefeated.Invoke();

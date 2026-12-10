@@ -109,6 +109,7 @@ public class MainMenu : MonoBehaviour
     void NewGame()
     {
         SaveManager.Instance.ResetProgress();
+        PlayerPrefs.DeleteKey(IntroStory.SeenKey);   // a new game shows the story intro again
         LoadLevel(1);
     }
 

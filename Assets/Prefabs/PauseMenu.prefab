@@ -2195,6 +2195,7 @@ MonoBehaviour:
   volumeSlider: {fileID: 6104362471480748362}
   fullscreenToggle: {fileID: 5301703000163332643}
   backButton: {fileID: 4569398398411701032}
+  showSkipLevelButton: 1
   mainMenuScene: MainMenu
   mouseScheme: Keyboard&Mouse
 --- !u!114 &4751005300079577559

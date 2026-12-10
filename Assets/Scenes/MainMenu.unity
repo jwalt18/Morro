@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -327,6 +331,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -401,6 +409,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
       propertyPath: m_Name
       value: Mushroom_Common
@@ -623,6 +635,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -697,6 +713,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -771,6 +791,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -845,6 +869,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -919,6 +947,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2118de6c216ba89418144a509d937c93, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 2118de6c216ba89418144a509d937c93, type: 3}
       propertyPath: m_Name
       value: Pine_1
@@ -993,6 +1025,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -1067,6 +1103,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -1215,6 +1255,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -1500,6 +1544,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -1574,6 +1622,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -1647,7 +1699,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7f39a0484ddaf9645a73397d9e92924e, type: 2}
+  - {fileID: 2100000, guid: 468ba58ae95b17d44a6c9d37e87986b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1836,6 +1888,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -1910,6 +1966,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -2058,6 +2118,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -2144,6 +2208,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MenuFrog
       objectReference: {fileID: 0}
+    - target: {fileID: 3665300333103071091, guid: 0b27c2afa8c2cda4283541f55e8b5af5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 094c29d60006bc043a01b47b79518b48, type: 2}
     - target: {fileID: 5866666021909216657, guid: 0b27c2afa8c2cda4283541f55e8b5af5, type: 3}
       propertyPath: m_Controller
       value: 
@@ -2444,6 +2512,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -2719,6 +2791,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2118de6c216ba89418144a509d937c93, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 2118de6c216ba89418144a509d937c93, type: 3}
       propertyPath: m_Name
       value: Pine_1
@@ -2793,6 +2869,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -2867,6 +2947,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -3014,7 +3098,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d3be40e059698364bb8765fd2207f057, type: 2}
+  - {fileID: 2100000, guid: 3d7d7bab906262541b1088ebf1cbdf64, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3299,6 +3383,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -3373,6 +3461,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -3521,6 +3613,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -3595,6 +3691,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -3669,6 +3769,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -3965,6 +4069,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -4187,6 +4295,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -4573,6 +4685,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
       propertyPath: m_Name
       value: Mushroom_Common
@@ -4797,6 +4913,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -4945,6 +5065,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -5019,6 +5143,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -5167,6 +5295,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -5241,6 +5373,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -5389,6 +5525,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -5975,6 +6115,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -6209,6 +6353,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -6505,6 +6653,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -6579,6 +6731,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -6727,6 +6883,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -6875,6 +7035,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -6949,6 +7113,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2118de6c216ba89418144a509d937c93, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 2118de6c216ba89418144a509d937c93, type: 3}
       propertyPath: m_Name
       value: Pine_1
@@ -7023,6 +7191,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -7097,6 +7269,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -7171,6 +7347,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -7319,6 +7499,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -7467,6 +7651,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -7541,6 +7729,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -7826,6 +8018,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2118de6c216ba89418144a509d937c93, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 2118de6c216ba89418144a509d937c93, type: 3}
       propertyPath: m_Name
       value: Pine_1
@@ -8284,6 +8480,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -8358,6 +8558,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -8643,6 +8847,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -8717,6 +8925,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
       propertyPath: m_Name
       value: Mushroom_Common
@@ -8791,6 +9003,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -8865,6 +9081,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -9162,6 +9382,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -9236,6 +9460,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -9310,6 +9538,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c23955f5ae71c46833cbc7b4946e29, type: 2}
     - target: {fileID: 919132149155446097, guid: b8f92a1e1f874f648a0a0ee2987924d6, type: 3}
       propertyPath: m_Name
       value: CommonTree_5
@@ -9384,6 +9616,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -9848,6 +10084,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -10341,6 +10581,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -10489,6 +10733,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -10563,6 +10811,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -10711,6 +10963,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -11287,6 +11543,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: f8d8415cba8c07b40a1ecd02cfdcbaf9, type: 3}
       propertyPath: m_Name
       value: Mushroom_Common
@@ -11657,6 +11917,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -11731,6 +11995,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -11953,6 +12221,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -12101,6 +12373,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 412aa5c250ef6bf488fa18dd8f142e4c, type: 3}
       propertyPath: m_Name
       value: CommonTree_2
@@ -12175,6 +12451,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 06d44d7795838ec459c63463eb0fe615, type: 2}
     - target: {fileID: 919132149155446097, guid: 88ea1f67ec99482488d340354cbbd06c, type: 3}
       propertyPath: m_Name
       value: Rock_Medium_1
@@ -12323,6 +12603,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -12476,6 +12760,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -12550,6 +12838,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -12624,6 +12916,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: a4b888cf7361f6f4d8406e22694a43cf, type: 3}
       propertyPath: m_Name
       value: CommonTree_1
@@ -12698,6 +12994,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f1a15a0239e06b84083e5fc4365bf9a5, type: 2}
     - target: {fileID: 919132149155446097, guid: 8754f86c993b408489988d58ca5d0fcd, type: 3}
       propertyPath: m_Name
       value: Mushroom_Laetiporus
@@ -12846,6 +13146,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -13068,6 +13372,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2118de6c216ba89418144a509d937c93, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 2118de6c216ba89418144a509d937c93, type: 3}
       propertyPath: m_Name
       value: Pine_1
@@ -13142,6 +13450,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f798f1c0b2bafd44191185e237ad775a, type: 3}
       propertyPath: m_Name
       value: CommonTree_4
@@ -13365,6 +13677,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 87f07a7dfb542664bb2a2a885914ea66, type: 3}
       propertyPath: m_Name
       value: CommonTree_3
@@ -13439,6 +13755,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -13922,6 +14242,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 036c9b5d9ca21154eafdab789a5e163c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ccc6ce4993409a40adbfd5e160ac004, type: 3}
       propertyPath: m_Name
       value: TwistedTree_1
@@ -13996,6 +14320,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: f4fe28876c4c385448802c2b36a89128, type: 3}
       propertyPath: m_Name
       value: Pine_2
@@ -14070,6 +14398,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3
@@ -14144,6 +14476,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 77e61adc302069845806da1d278eeeef, type: 2}
     - target: {fileID: 919132149155446097, guid: 29da076010690584aa903bfa57e32fd7, type: 3}
       propertyPath: m_Name
       value: Pine_3

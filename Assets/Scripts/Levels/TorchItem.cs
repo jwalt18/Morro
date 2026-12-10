@@ -18,10 +18,12 @@ public class TorchItem : MonoBehaviour, IInteractable
 
     Collider pickupCollider;
     float baseIntensity;
+    Vector3 baseScale;                  // the torch's own size; restored on every drop
 
     void Awake()
     {
         pickupCollider = GetComponent<Collider>();
+        baseScale = transform.localScale;
         if (flameLight) baseIntensity = flameLight.intensity;
     }
 
@@ -42,10 +44,12 @@ public class TorchItem : MonoBehaviour, IInteractable
         Holder = user;
 
         // Hold it on the frog MODEL (it turns to face where the frog walks; the Player root doesn't)
+        // Parent while KEEPING world size: the frog model is scaled, and parenting without that made the
+        // torch take on the model's scale (it shrank a bit with every pick-up/drop until it vanished).
         var model = user.GetComponentInChildren<FrogAnimatorDriver>();
-        transform.SetParent(model ? model.transform : user.transform, false);
-        transform.localPosition = holdOffset;
-        transform.localRotation = Quaternion.Euler(holdRotation);
+        Transform hand = model ? model.transform : user.transform;
+        transform.SetParent(hand, true);
+        transform.SetPositionAndRotation(hand.position + hand.rotation * holdOffset, hand.rotation * Quaternion.Euler(holdRotation));
         if (pickupCollider) pickupCollider.enabled = false;   // so Interact doesn't find it while carried
         Sfx.Play("impactSoft_medium", transform.position, 0.5f);
     }
@@ -56,6 +60,7 @@ public class TorchItem : MonoBehaviour, IInteractable
         Vector3 front = Holder.transform.position + FacingOf(Holder) * 0.9f;
         Holder = null;
         transform.SetParent(null, true);
+        transform.localScale = baseScale;
 
         // Stand it on the ground in front of the frog
         Vector3 pos = front;

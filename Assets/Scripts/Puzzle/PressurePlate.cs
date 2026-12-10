@@ -9,6 +9,7 @@ public class PressurePlate : MonoBehaviour
     public Transform plateVisual;          // optional: the plate model, pushed down when pressed
     public float pressDepth = 0.05f;
     public AudioSource sfx;                // optional: plays when pressed
+    public bool latchWhenSolo;             // one player only: once pressed, the gates stay open (nobody to hold the plate)
 
     // A set, not a counter: the same player can't be counted twice.
     readonly HashSet<Collider> standing = new HashSet<Collider>();
@@ -27,7 +28,8 @@ public class PressurePlate : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (standing.Remove(other) && standing.Count == 0) SetPressed(false); // last one off
+        if (standing.Remove(other) && standing.Count == 0 && !(latchWhenSolo && CoopMode.Solo))
+            SetPressed(false);                                                   // last one off (unless latched for a solo player)
     }
 
     void SetPressed(bool pressed)

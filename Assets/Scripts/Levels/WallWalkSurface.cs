@@ -58,6 +58,7 @@ public class WallWalkSurface : MonoBehaviour
                     s.GetComponent<Renderer>().sharedMaterial = mat;
                 }
         }
+        spots.AddComponent<SpotPulse>();
         return spots;
     }
 
@@ -66,7 +67,7 @@ public class WallWalkSurface : MonoBehaviour
         var m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
         m.SetColor("_BaseColor", c);
         m.EnableKeyword("_EMISSION");                 // glows a little, so it reads in dark levels too
-        m.SetColor("_EmissionColor", c * 0.8f);
+        m.SetColor("_EmissionColor", c * 3f);   // strong glow (testers missed the spots)
         return m;
     }
 }

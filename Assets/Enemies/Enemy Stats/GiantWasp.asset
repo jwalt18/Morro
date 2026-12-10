@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9911bdb0060e3dc41a5d459f8cc81a9b, type: 3}
+  m_Name: GiantWasp
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  maxHealth: 150
+  damage: 2
+  moveSpeed: 5.5
+  detectRange: 45
+  attackRange: 4.5
+  attackCooldown: 2
+  knockback: 4
+  hissSound: {fileID: 0}
+  hissVolume: 1
+  attackWindup: 0.4
+  attackDuration: 0.9
+  idleToPatrolDelay: 0
+  hissDuration: 0
+  returnToSpawn: 0
+  wanderRadius: 8

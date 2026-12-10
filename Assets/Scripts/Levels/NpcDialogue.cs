@@ -15,12 +15,14 @@ public class NpcDialogue : MonoBehaviour, IInteractable
     public string promptText = "Talk  [E / Y]";
     public float promptHeight = 2.6f;
     public float lettersPerSecond = 45f;       // typewriter speed
+    public bool autoStart = true;              // the first line opens by itself the first time a frog walks up
 
     TextMeshPro prompt;
     GameObject box;
     TextMeshProUGUI nameText, bodyText, hintText;
     int index = -1;                            // -1 = not talking
     float lineStart;
+    bool autoStarted;
 
     void Start()
     {
@@ -48,7 +50,7 @@ public class NpcDialogue : MonoBehaviour, IInteractable
         nameText.text = npcName;
         bodyText.text = lines[index];
         bodyText.maxVisibleCharacters = 0;
-        hintText.text = index < lines.Length - 1 ? "[E / Y]  next" : "[E / Y]  close";
+        hintText.text = (index < lines.Length - 1 ? "[E / Y]  next" : "[E / Y]  close") + "     walk away to stop talking";
         lineStart = Time.time;
     }
 
@@ -70,6 +72,13 @@ public class NpcDialogue : MonoBehaviour, IInteractable
         }
 
         bool close = nearest < promptRadius;
+        if (close && autoStart && !autoStarted && index < 0 && lines != null && lines.Length > 0)
+        {
+            autoStarted = true;
+            FaceTowards(nearestPos);
+            index = 0;
+            ShowLine();
+        }
         prompt.gameObject.SetActive(close && index < 0);
         if (close) prompt.transform.rotation = Quaternion.LookRotation(prompt.transform.position - CameraFor(nearestPos));
 
